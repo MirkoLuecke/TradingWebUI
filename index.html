@@ -598,7 +598,7 @@ function lineDiff(aText, bText) {
   }
   return a.slice(0, s).map(t => ["c", t]).concat(mid, a.slice(ea).map(t => ["c", t]));
 }
-function renderDiff(lines, ctx = 3) {
+function renderDiff(lines, ctx = 3, noteSame = true) {
   if (!lines.length) return '<p class="note">Leere Datei.</p>';
   const changed = lines.some(l => l[0] !== "c");
   let html = "", i = 0;
@@ -615,7 +615,7 @@ function renderDiff(lines, ctx = 3) {
     } else html += run.map(line).join("");
     i = j;
   }
-  return `<div class="diff">${html}</div>${changed ? "" : '<p class="note">Kein Unterschied.</p>'}`;
+  return `<div class="diff">${html}</div>${changed || !noteSame ? "" : '<p class="note">Kein Unterschied.</p>'}`;
 }
 /** Lädt beide Dateien und setzt den Diff in das Element mit der Id. */
 async function fillDiff(elId, oldPath, newPath, mode) {
@@ -628,7 +628,7 @@ async function fillDiff(elId, oldPath, newPath, mode) {
     let lines;
     if (mode === "plain") lines = (n.text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n")).map(t => ["c", t]);
     else lines = lineDiff(o ? o.text : null, n ? n.text : null);
-    el().innerHTML = renderDiff(lines);
+    el().innerHTML = renderDiff(lines, 3, mode !== "plain");
   } catch (e) {
     if (el()) el().innerHTML = `<p class="neg">Datei nicht lesbar: ${esc(e.message)}</p>`;
   }
@@ -861,7 +861,7 @@ function renderPrompts() {
     ${p.grundlage != null && curNo(f) != null && p.grundlage !== curNo(f) ? `<p class="banner err" style="margin:0">Der Vorschlag beruht auf Fassung ${nn(p.grundlage)}, es gilt aber Fassung ${nn(curNo(f))}. Der Diff zeigt die Änderung gegenüber der geltenden Fassung.</p>` : ""}
     ${p.zusammenfassung ? `<section><h3>Zusammenfassung</h3><p style="margin:0">${esc(p.zusammenfassung)}</p></section>` : ""}
     <section><h3>Änderung gegenüber <span class="fname">${curFile ? esc(curFile) : "–"}</span></h3><div id="${diffId}">${p.erledigt ? '<p class="note">–</p>' : '<p class="note">Lade …</p>'}</div></section>
-    <section><h3>Test auf ungesehenen Fällen</h3>${t ? `<div class="tbl"><table><tr><th>Fassung</th><th class="n">Fälle</th><th class="n">Ø Punkte</th><th class="n">Treffer Schluss</th><th class="n">Treffer Maximum</th></tr>${kz(`${nn(curNo(f))} (gilt)`, t.geltend)}${kz(`${nn(p.fassung)} (Vorschlag)`, t.vorschlag, better)}</table></div>${t.text ? `<p class="note">${esc(t.text)}</p>` : ""}` : `<p class="note">${p.ohneDaten ? "Noch keine Daten zu diesem Vorschlag (nach dem Abendlauf entstanden)." : "Kein Test (z. B. von Hand vorgeschlagen)."}</p>`}</section>`;
+    <section><h3>Test auf ungesehenen Fällen</h3>${t ? `<div class="tbl"><table><tr><th>Fassung</th><th class="n">Fälle</th><th class="n">Ø Punkte</th><th class="n">Treffer Schluss</th><th class="n">Treffer Maximum</th></tr>${kz(`${nn(curNo(f))} (gilt)`, t.geltend)}${kz(`${nn(p.fassung)} (Vorschlag)`, t.vorschlag, better)}</table></div>${t.text ? `<p class="note">${esc(t.text)}</p>` : ""}` : `<p class="note">${p.ohneDaten ? "Keine Testdaten zu diesem Vorschlag (nicht in fassungen.json, z. B. von Hand angelegt)." : "Kein Test (z. B. von Hand vorgeschlagen)."}</p>`}</section>`;
   if (!p.erledigt) fillDiff(diffId, curFile ? cfg(curFile) : null, cfg(p.datei));
 }
 function curNo(f) { return f.geltendeFassungJetzt != null ? f.geltendeFassungJetzt : f.geltendeFassung; }
