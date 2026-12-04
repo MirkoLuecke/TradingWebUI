@@ -1,0 +1,106 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "handelstag": "2026-12-04",
+  "einsatzUsd": 10000,
+  "zahlen": {
+    "faelleHeute": 4,
+    "faelleGesamt": 61,
+    "faelleGemessen": 58,
+    "faelleFehler": 1,
+    "faelleHandelsstopp": 2,
+    "faelleVorboerseUnpassend": 0,
+    "tradesHeute": 2,
+    "gewinnHeuteUsd": 460.0,
+    "gewinnGesamtUsd": 3270.0
+  },
+  "offeneVorschlaege": {
+    "bausteine": 3,
+    "entfernen": 1,
+    "fassungen": 3,
+    "strategie": 1,
+    "gesamt": 8
+  },
+  "fehler": [
+    {
+      "zeit": "2026-12-04T22:12:40+01:00",
+      "schritt": "Nach-Analyse",
+      "text": "Beispiel: Websuche fuer APUS nach zwei Versuchen ohne Antwort; Nach-Analyse morgen erneut."
+    }
+  ],
+  "schritte": [
+    { "name": "Messung", "ergebnis": "ok", "text": "4 Fälle gemessen" },
+    { "name": "Handels-Simulation", "ergebnis": "ok", "text": "Echter Handel heute +460 USD" },
+    { "name": "Nach-Analyse", "ergebnis": "fehler", "text": "1 von 4 Fällen ohne Nach-Analyse" },
+    { "name": "Baustein-Prüfung", "ergebnis": "ok", "text": "1 bestanden, 1 durchgefallen, 2 warten" },
+    { "name": "Optimierer", "ergebnis": "ok", "text": "Baustein-gegen-Schwäche: Vorschlag" },
+    { "name": "Prüfer", "ergebnis": "ok", "text": null }
+  ],
+  "optimierer": {
+    "lauf": "Baustein-gegen-Schwäche",
+    "ergebnis": "Vorschlag: bausteine/_26-12-04_Reverse Split kuerzlich.txt",
+    "datei": "bausteine/_26-12-04_Reverse Split kuerzlich.txt",
+    "naechsterLauf": "Grundprompt-Verbesserung"
+  },
+  "faelleHeute": [
+    {
+      "id": "2026-12-04_CBIO",
+      "symbol": "CBIO",
+      "zustand": "Handelsstopp",
+      "bausteine": ["Prefunded Warrants"],
+      "vorschlaege": [],
+      "seite": "SHORT",
+      "entscheidung": "Short, Limit +10 %, TP 20 %, SL 15 %",
+      "maximumGeschaetzt": { "von": 10, "bis": 30 },
+      "maximumEcht": null,
+      "schlussGeschaetzt": { "von": -15, "bis": 5 },
+      "schlussEcht": null,
+      "punkte": null,
+      "ergebnisUsd": null
+    },
+    {
+      "id": "2026-12-04_SGRX",
+      "symbol": "SGRX",
+      "zustand": "gemessen",
+      "bausteine": ["Kein Unternehmensbericht", "Prefunded Warrants"],
+      "vorschlaege": ["Reverse Split kuerzlich"],
+      "seite": "SHORT",
+      "entscheidung": "Short, Limit +12 %, TP 30 %, SL 20 %",
+      "maximumGeschaetzt": { "von": 18, "bis": 35 },
+      "maximumEcht": 27.0,
+      "schlussGeschaetzt": { "von": -20, "bis": 5 },
+      "schlussEcht": -12.4,
+      "punkte": 72.0,
+      "ergebnisUsd": 1420.0
+    },
+    {
+      "id": "2026-12-04_LAES",
+      "symbol": "LAES",
+      "zustand": "gemessen",
+      "bausteine": ["Kein Unternehmensbericht"],
+      "vorschlaege": ["Kleiner Float"],
+      "seite": "SHORT",
+      "entscheidung": "Short, Limit +8 %, TP 25 %, SL 18 %",
+      "maximumGeschaetzt": { "von": 5, "bis": 20 },
+      "maximumEcht": 41.0,
+      "schlussGeschaetzt": { "von": -10, "bis": 8 },
+      "schlussEcht": 22.5,
+      "punkte": 12.0,
+      "ergebnisUsd": -960.0
+    },
+    {
+      "id": "2026-12-04_APUS",
+      "symbol": "APUS",
+      "zustand": "gemessen",
+      "bausteine": [],
+      "vorschlaege": [],
+      "seite": "LONG",
+      "entscheidung": "kein Trade: kein freigegebener Baustein trifft zu",
+      "maximumGeschaetzt": { "von": 3, "bis": 15 },
+      "maximumEcht": 9.0,
+      "schlussGeschaetzt": { "von": 0, "bis": 10 },
+      "schlussEcht": 4.1,
+      "punkte": 64.0,
+      "ergebnisUsd": null
+    }
+  ]
+}

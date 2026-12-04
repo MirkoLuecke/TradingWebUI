@@ -1,0 +1,5 @@
+// Beispieldatei der Demo (kein echter Prompt).
+Estimate the Maximum and the Close range from the pre-market price and the dossier (facts only).
+The Close range should cover the most likely outcome.
+Report the Maximum range separately.
+Answer with one JSON block.

@@ -1,0 +1,4 @@
+// Beispieldatei der Demo. Baustein (Name = Dateiname): Freigegeben, Bedingung, Anweisung, Begruendung.
+Freigegeben: -
+Bedingung: The free float is below 20 million shares.
+Begruendung: Beispiel: Baustein ohne Prompt, bestimmt nur, ob gehandelt wird.

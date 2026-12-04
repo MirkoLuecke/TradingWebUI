@@ -1,0 +1,3 @@
+// Beispieldatei der Demo (kein echter Prompt).
+Propose exactly one new building block or one change to an existing one.
+Answer with one JSON block: aktion, name, bedingung, anweisung, begruendung.

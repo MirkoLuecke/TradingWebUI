@@ -1,0 +1,2 @@
+// Beispieldatei der Demo (kein echter Prompt).
+Check for each building block whether its condition applies to the dossier.

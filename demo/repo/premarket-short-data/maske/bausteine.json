@@ -1,0 +1,181 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "einsatzUsd": 10000,
+  "minFaelle": 8,
+  "bausteine": [
+    {
+      "name": "Kein Unternehmensbericht",
+      "art": "vorschlag",
+      "datei": "bausteine/_26-12-04_Kein Unternehmensbericht.txt",
+      "geltendeDatei": "bausteine/Kein Unternehmensbericht.txt",
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": "2026-12-04",
+      "freigegeben": null,
+      "bedingung": "The dossier reports that no official release was found for today's trigger.",
+      "anweisung": "Example instruction: without an official release, add no fundamental value; weigh rumours only with a second independent source.",
+      "begruendung": "Beispiel: Aenderungsvorschlag, die Anweisung bekommt einen Zusatz zu Geruechten.",
+      "status": "ungeprüft",
+      "naechstePruefung": "Erste Prüfung nach 8 zutreffenden Fällen seit dem Vorschlag (bisher 1).",
+      "frage1": null,
+      "frage2": null,
+      "verlauf": [],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 1, "ausgefuehrt": 1, "imGewinn": 1, "gewinnUsd": 1420.0 }
+      ],
+      "handelsbilanzHypothetisch": true
+    },
+    {
+      "name": "Kleiner Float",
+      "art": "vorschlag",
+      "datei": "bausteine/_26-12-02_Kleiner Float.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": "2026-12-02",
+      "freigegeben": null,
+      "bedingung": "The free float is below 20 million shares.",
+      "anweisung": null,
+      "begruendung": "Beispiel: Baustein ohne Prompt, bestimmt nur, ob gehandelt wird.",
+      "status": "wartet: keine Vergleichsfaelle",
+      "naechstePruefung": "Die Bedingung trifft auf alle 23 Fälle zu. Frage 1 braucht mindestens 8 Fälle, auf die sie nicht zutrifft.",
+      "frage1": { "test": { "faelle": 23, "mittelPunkte": 49.0 }, "vergleich": { "faelle": 0, "mittelPunkte": null }, "ergebnis": "offen" },
+      "frage2": null,
+      "verlauf": [
+        { "tag": "2026-12-04", "status": "wartet: keine Vergleichsfaelle", "frage1": { "test": { "faelle": 23, "mittelPunkte": 49.0 }, "vergleich": { "faelle": 0, "mittelPunkte": null } }, "frage2": null, "hinweis": null }
+      ],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 23, "ausgefuehrt": 17, "imGewinn": 10, "gewinnUsd": 880.0 },
+        { "seite": "LONG", "trades": 4, "ausgefuehrt": 3, "imGewinn": 2, "gewinnUsd": 120.0 }
+      ],
+      "handelsbilanzHypothetisch": true
+    },
+    {
+      "name": "Reverse Split kuerzlich",
+      "art": "vorschlag",
+      "datei": "bausteine/_26-12-04_Reverse Split kuerzlich.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": "2026-12-04",
+      "freigegeben": null,
+      "bedingung": "The dossier reports a reverse stock split effective within the last 30 days.",
+      "anweisung": "Example instruction: after a recent reverse split, allow wider Maximum ranges.",
+      "begruendung": "Beispiel: Nach Reverse Split ist der Float klein, Ausschlaege sind groesser.",
+      "status": "bestanden",
+      "naechstePruefung": "8 neue Fälle seit dem Vorschlag. Die Prüfung läuft täglich weiter.",
+      "frage1": { "test": { "faelle": 9, "mittelPunkte": 58.4 }, "vergleich": { "faelle": 9, "mittelPunkte": 44.1 }, "ergebnis": "bestanden" },
+      "frage2": { "mit": { "faelle": 9, "mittelPunkte": 58.4 }, "ohne": { "faelle": 9, "mittelPunkte": 47.0 }, "ergebnis": "bestanden" },
+      "verlauf": [
+        { "tag": "2026-11-28", "status": "wartet: 3 von 8 Faellen", "frage1": { "test": { "faelle": 3, "mittelPunkte": 50.0 }, "vergleich": { "faelle": 3, "mittelPunkte": 45.9 } }, "frage2": null, "hinweis": null },
+        { "tag": "2026-12-01", "status": "bestanden", "frage1": { "test": { "faelle": 8, "mittelPunkte": 54.0 }, "vergleich": { "faelle": 8, "mittelPunkte": 48.0 } }, "frage2": { "mit": { "faelle": 8, "mittelPunkte": 54.0 }, "ohne": { "faelle": 8, "mittelPunkte": 49.1 } }, "hinweis": null },
+        { "tag": "2026-12-03", "status": "bestanden", "frage1": { "test": { "faelle": 9, "mittelPunkte": 56.0 }, "vergleich": { "faelle": 9, "mittelPunkte": 44.8 } }, "frage2": { "mit": { "faelle": 9, "mittelPunkte": 56.0 }, "ohne": { "faelle": 9, "mittelPunkte": 47.2 } }, "hinweis": null },
+        { "tag": "2026-12-04", "status": "bestanden", "frage1": { "test": { "faelle": 9, "mittelPunkte": 58.4 }, "vergleich": { "faelle": 9, "mittelPunkte": 44.1 } }, "frage2": { "mit": { "faelle": 9, "mittelPunkte": 58.4 }, "ohne": { "faelle": 9, "mittelPunkte": 47.0 } }, "hinweis": null }
+      ],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 9, "ausgefuehrt": 7, "imGewinn": 5, "gewinnUsd": 2140.0 },
+        { "seite": "LONG", "trades": 2, "ausgefuehrt": 1, "imGewinn": 0, "gewinnUsd": -310.0 }
+      ],
+      "handelsbilanzHypothetisch": true
+    },
+    {
+      "name": "Regulaere Warrants",
+      "art": "entfernen",
+      "datei": "bausteine/Regulaere Warrants.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": "bausteine/_26-12-04_entfernen_Regulaere Warrants.txt",
+      "hinweis": "Beispiel-Hinweis: Die Baustein-Pruefung vom 2026-12-04 ist durchgefallen (Frage 1: 8 Faelle 39,5 Punkte gegen 8 Faelle 45,2 Punkte). Vorschlag: Baustein entfernen.",
+      "vorgeschlagenAm": "2026-12-04",
+      "freigegeben": "2026-11-30",
+      "bedingung": "The dossier mentions warrants other than prefunded warrants.",
+      "anweisung": "Example instruction: focus on warrant tranches that are in the money and exercisable today.",
+      "begruendung": "Beispiel: Ausuebbare Warrants koennen heute verkauft werden.",
+      "status": "durchgefallen",
+      "naechstePruefung": "Freigegeben 30.11., durchgefallen am 04.12. mit 8 neuen Fällen.",
+      "frage1": { "test": { "faelle": 8, "mittelPunkte": 39.5 }, "vergleich": { "faelle": 8, "mittelPunkte": 45.2 }, "ergebnis": "durchgefallen" },
+      "frage2": { "mit": { "faelle": 8, "mittelPunkte": 39.5 }, "ohne": { "faelle": 8, "mittelPunkte": 43.0 }, "ergebnis": "durchgefallen" },
+      "verlauf": [
+        { "tag": "2026-12-01", "status": "wartet: 4 von 8 Faellen", "frage1": { "test": { "faelle": 4, "mittelPunkte": 46.0 }, "vergleich": { "faelle": 4, "mittelPunkte": 44.0 } }, "frage2": null, "hinweis": null },
+        { "tag": "2026-12-02", "status": "wartet: 6 von 8 Faellen", "frage1": { "test": { "faelle": 6, "mittelPunkte": 43.0 }, "vergleich": { "faelle": 6, "mittelPunkte": 44.5 } }, "frage2": null, "hinweis": null },
+        { "tag": "2026-12-04", "status": "durchgefallen", "frage1": { "test": { "faelle": 8, "mittelPunkte": 39.5 }, "vergleich": { "faelle": 8, "mittelPunkte": 45.2 } }, "frage2": { "mit": { "faelle": 8, "mittelPunkte": 39.5 }, "ohne": { "faelle": 8, "mittelPunkte": 43.0 } }, "hinweis": "bausteine/_26-12-04_entfernen_Regulaere Warrants.txt" }
+      ],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 8, "ausgefuehrt": 6, "imGewinn": 2, "gewinnUsd": -1450.0 },
+        { "seite": "LONG", "trades": 1, "ausgefuehrt": 1, "imGewinn": 1, "gewinnUsd": 90.0 }
+      ],
+      "handelsbilanzHypothetisch": false
+    },
+    {
+      "name": "Kein Unternehmensbericht",
+      "art": "freigegeben",
+      "datei": "bausteine/Kein Unternehmensbericht.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": null,
+      "freigegeben": "2026-11-30",
+      "bedingung": "The dossier reports that no official release was found for today's trigger.",
+      "anweisung": "Example instruction: without an official release, add no fundamental value.",
+      "begruendung": "Beispiel: Ohne Meldung fehlt der Grund fuer einen dauerhaften Anstieg.",
+      "status": "bestanden",
+      "naechstePruefung": "Nächste Prüfung nach 8 neuen Fällen seit dem 03.12.",
+      "frage1": { "test": { "faelle": 15, "mittelPunkte": 52.7 }, "vergleich": { "faelle": 8, "mittelPunkte": 44.0 }, "ergebnis": "bestanden" },
+      "frage2": { "mit": { "faelle": 15, "mittelPunkte": 52.7 }, "ohne": { "faelle": 15, "mittelPunkte": 48.9 }, "ergebnis": "bestanden" },
+      "verlauf": [
+        { "tag": "2026-11-30", "status": "bestanden", "frage1": { "test": { "faelle": 8, "mittelPunkte": 48.1 }, "vergleich": { "faelle": 8, "mittelPunkte": 45.0 } }, "frage2": { "mit": { "faelle": 8, "mittelPunkte": 48.1 }, "ohne": { "faelle": 8, "mittelPunkte": 46.0 } }, "hinweis": null },
+        { "tag": "2026-12-03", "status": "bestanden", "frage1": { "test": { "faelle": 15, "mittelPunkte": 52.7 }, "vergleich": { "faelle": 8, "mittelPunkte": 44.0 } }, "frage2": { "mit": { "faelle": 15, "mittelPunkte": 52.7 }, "ohne": { "faelle": 15, "mittelPunkte": 48.9 } }, "hinweis": null }
+      ],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 15, "ausgefuehrt": 11, "imGewinn": 8, "gewinnUsd": 2930.0 },
+        { "seite": "LONG", "trades": 2, "ausgefuehrt": 2, "imGewinn": 1, "gewinnUsd": -180.0 }
+      ],
+      "handelsbilanzHypothetisch": false
+    },
+    {
+      "name": "Prefunded Warrants",
+      "art": "freigegeben",
+      "datei": "bausteine/Prefunded Warrants.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": null,
+      "freigegeben": "2026-11-30",
+      "bedingung": "The dossier mentions prefunded warrants.",
+      "anweisung": "Example instruction: count prefunded warrants as shares that already exist.",
+      "begruendung": "Beispiel: Prefunded Warrants sind wirtschaftlich schon Aktien.",
+      "status": "wartet: 5 von 8 Faellen",
+      "naechstePruefung": "Nächste Prüfung nach 3 weiteren Fällen.",
+      "frage1": { "test": { "faelle": 5, "mittelPunkte": 51.0 }, "vergleich": { "faelle": 5, "mittelPunkte": 47.3 }, "ergebnis": "offen" },
+      "frage2": null,
+      "verlauf": [
+        { "tag": "2026-12-04", "status": "wartet: 5 von 8 Faellen", "frage1": { "test": { "faelle": 5, "mittelPunkte": 51.0 }, "vergleich": { "faelle": 5, "mittelPunkte": 47.3 } }, "frage2": null, "hinweis": null }
+      ],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 5, "ausgefuehrt": 4, "imGewinn": 3, "gewinnUsd": 760.0 }
+      ],
+      "handelsbilanzHypothetisch": false
+    },
+    {
+      "name": "Uebernahmeangebot",
+      "art": "freigegeben",
+      "datei": "bausteine/Uebernahmeangebot.txt",
+      "geltendeDatei": null,
+      "hinweisDatei": null,
+      "hinweis": null,
+      "vorgeschlagenAm": null,
+      "freigegeben": "2026-11-30",
+      "bedingung": "The dossier mentions a definitive acquisition offer with a price per share.",
+      "anweisung": "Example instruction: compare the pre-market price with the offer price.",
+      "begruendung": "Beispiel: Das Angebot begrenzt den Kurs.",
+      "status": "wartet: 1 von 8 Faellen",
+      "naechstePruefung": "Trifft selten zu. Ohne Treffer in 90 Tagen wird das Entfernen vorgeschlagen.",
+      "frage1": { "test": { "faelle": 1, "mittelPunkte": 61.0 }, "vergleich": { "faelle": 1, "mittelPunkte": 40.0 }, "ergebnis": "offen" },
+      "frage2": null,
+      "verlauf": [],
+      "handelsbilanz": [
+        { "seite": "SHORT", "trades": 1, "ausgefuehrt": 0, "imGewinn": 0, "gewinnUsd": 0.0 }
+      ],
+      "handelsbilanzHypothetisch": false
+    }
+  ]
+}

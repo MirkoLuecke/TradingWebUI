@@ -1,0 +1,4 @@
+// Beispieldatei der Demo (kein echter Prompt).
+Propose exactly one new building block or one change to an existing one.
+The condition must be readable from the morning dossier alone.
+Answer with one JSON block: aktion, name, bedingung, anweisung, begruendung, warnung.

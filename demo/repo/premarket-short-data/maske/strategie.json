@@ -1,0 +1,135 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "einsatzUsd": 10000,
+  "geltend": {
+    "fassung": 1,
+    "datei": "handels-strategie-01.properties",
+    "zielDatei": null,
+    "grundlage": null,
+    "vorgeschlagenAm": null,
+    "begruendung": null,
+    "seiten": {
+      "SHORT": {
+        "minEindeutigkeitProzent": 67,
+        "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "fest", "bezug": null, "wert": 4, "text": "+4 % über Ausgangskurs" },
+        "stopLoss": { "methode": "fest", "bezug": null, "wert": 12, "text": "+12 % über Einstieg" },
+        "takeProfit": { "methode": "fest", "bezug": null, "wert": 10, "text": "−10 % unter Einstieg" },
+        "ausstieg": "schluss",
+        "faelleBis": "2026-11-27"
+      },
+      "LONG": {
+        "minEindeutigkeitProzent": 50,
+        "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "fest", "bezug": null, "wert": 15, "text": "−15 % unter Ausgangskurs" },
+        "stopLoss": { "methode": "fest", "bezug": null, "wert": 5, "text": "−5 % unter Einstieg" },
+        "takeProfit": { "methode": "fest", "bezug": null, "wert": 63, "text": "+63 % über Einstieg" },
+        "ausstieg": "schluss",
+        "faelleBis": "2026-11-23"
+      }
+    }
+  },
+  "vorschlaege": [
+    {
+      "fassung": 2,
+      "datei": "_26-12-04_handels-strategie-02.properties",
+      "zielDatei": "handels-strategie-02.properties",
+      "grundlage": 1,
+      "vorgeschlagenAm": "2026-12-04",
+      "begruendung": "Short: auf den 38 ungesehenen Fällen +3.180 USD gegen −1.240 USD der Fassung 01, 24 ausgeführte Trades (mindestens 10).",
+      "seiten": {
+        "SHORT": {
+          "minEindeutigkeitProzent": 67,
+          "minErwarteteBewegungProzent": 0,
+          "limit": { "methode": "vorboersenHoch", "bezug": null, "wert": 0, "text": "am Hoch der Vorbörse" },
+          "stopLoss": { "methode": "ueberHoch", "bezug": "sechsMonate", "wert": 5, "text": "5 % über Hoch 6 Monate" },
+          "takeProfit": { "methode": "gapClose", "bezug": null, "wert": 0, "text": "Gap-Close" },
+          "ausstieg": "15:30",
+          "faelleBis": "2026-12-03"
+        },
+        "LONG": {
+          "minEindeutigkeitProzent": 50,
+          "minErwarteteBewegungProzent": 0,
+          "limit": { "methode": "fest", "bezug": null, "wert": 15, "text": "−15 % unter Ausgangskurs" },
+          "stopLoss": { "methode": "fest", "bezug": null, "wert": 5, "text": "−5 % unter Einstieg" },
+          "takeProfit": { "methode": "fest", "bezug": null, "wert": 63, "text": "+63 % über Einstieg" },
+          "ausstieg": "schluss",
+          "faelleBis": "2026-11-23"
+        }
+      }
+    }
+  ],
+  "walkForward": { "suchFaelleBis": "2026-11-27", "pruefFaelleAb": "2026-11-28", "suchFaelle": 76, "pruefFaelle": 38 },
+  "ergebnisse": [
+    {
+      "seite": "SHORT", "baustein": null, "kandidat": "vorschlag",
+      "methoden": {
+        "minEindeutigkeitProzent": 67, "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "vorboersenHoch", "bezug": null, "wert": 0, "text": "am Hoch der Vorbörse" },
+        "stopLoss": { "methode": "ueberHoch", "bezug": "sechsMonate", "wert": 5, "text": "5 % über Hoch 6 Monate" },
+        "takeProfit": { "methode": "gapClose", "bezug": null, "wert": 0, "text": "Gap-Close" },
+        "ausstieg": "15:30", "faelleBis": "2026-11-27"
+      },
+      "suche": { "trades": 76, "ausgefuehrt": 55, "imGewinn": 36, "gewinnUsd": 8920.0 },
+      "pruefung": { "trades": 38, "ausgefuehrt": 24, "imGewinn": 16, "gewinnUsd": 3180.0 },
+      "stabilitaet": { "abendeInFolge": 4, "schwankungUsd": 610.0, "text": "seit 4 Abenden vorn, Schwankung ±610 USD" },
+      "hinweis": null
+    },
+    {
+      "seite": "SHORT", "baustein": null, "kandidat": "geltend",
+      "methoden": {
+        "minEindeutigkeitProzent": 67, "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "fest", "bezug": null, "wert": 4, "text": "+4 % über Ausgangskurs" },
+        "stopLoss": { "methode": "fest", "bezug": null, "wert": 12, "text": "+12 % über Einstieg" },
+        "takeProfit": { "methode": "fest", "bezug": null, "wert": 10, "text": "−10 % unter Einstieg" },
+        "ausstieg": "schluss", "faelleBis": "2026-11-27"
+      },
+      "suche": { "trades": 76, "ausgefuehrt": 61, "imGewinn": 33, "gewinnUsd": 2100.0 },
+      "pruefung": { "trades": 38, "ausgefuehrt": 29, "imGewinn": 13, "gewinnUsd": -1240.0 },
+      "stabilitaet": null,
+      "hinweis": null
+    },
+    {
+      "seite": "LONG", "baustein": null, "kandidat": "beste",
+      "methoden": {
+        "minEindeutigkeitProzent": 50, "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "fest", "bezug": null, "wert": 15, "text": "−15 % unter Ausgangskurs" },
+        "stopLoss": { "methode": "fest", "bezug": null, "wert": 5, "text": "−5 % unter Einstieg" },
+        "takeProfit": { "methode": "fest", "bezug": null, "wert": 63, "text": "+63 % über Einstieg" },
+        "ausstieg": "schluss", "faelleBis": "2026-11-23"
+      },
+      "suche": null,
+      "pruefung": null,
+      "stabilitaet": null,
+      "hinweis": "zu wenige Fälle"
+    },
+    {
+      "seite": "SHORT", "baustein": "Kein Unternehmensbericht", "kandidat": "beste",
+      "methoden": {
+        "minEindeutigkeitProzent": 60, "minErwarteteBewegungProzent": 2,
+        "limit": { "methode": "maxBereich", "bezug": null, "wert": 30, "text": "bei 30 % des Maximum-Bereichs" },
+        "stopLoss": { "methode": "atr", "bezug": null, "wert": 1.5, "text": "1,5 × ATR über Einstieg" },
+        "takeProfit": { "methode": "vielfachesSl", "bezug": null, "wert": 2.0, "text": "2,0 × SL-Abstand" },
+        "ausstieg": "schluss", "faelleBis": "2026-11-27"
+      },
+      "suche": { "trades": 30, "ausgefuehrt": 22, "imGewinn": 15, "gewinnUsd": 4410.0 },
+      "pruefung": { "trades": 15, "ausgefuehrt": 11, "imGewinn": 7, "gewinnUsd": 1980.0 },
+      "stabilitaet": { "abendeInFolge": 2, "schwankungUsd": 1150.0, "text": "seit 2 Abenden vorn, Schwankung ±1.150 USD" },
+      "hinweis": null
+    },
+    {
+      "seite": "SHORT", "baustein": "Prefunded Warrants", "kandidat": "beste",
+      "methoden": {
+        "minEindeutigkeitProzent": 67, "minErwarteteBewegungProzent": 0,
+        "limit": { "methode": "slPasst", "bezug": null, "wert": 20, "text": "so hoch, dass SL 20 % passt" },
+        "stopLoss": { "methode": "ueberHoch", "bezug": "vortag", "wert": 3, "text": "3 % über Hoch Vortag" },
+        "takeProfit": { "methode": "schlussBereich", "bezug": null, "wert": 50, "text": "Mitte des Schluss-Bereichs" },
+        "ausstieg": "10:00", "faelleBis": "2026-11-27"
+      },
+      "suche": { "trades": 10, "ausgefuehrt": 7, "imGewinn": 4, "gewinnUsd": 900.0 },
+      "pruefung": { "trades": 5, "ausgefuehrt": 3, "imGewinn": 1, "gewinnUsd": -220.0 },
+      "stabilitaet": { "abendeInFolge": 1, "schwankungUsd": null, "text": "erstmals vorn" },
+      "hinweis": null
+    }
+  ]
+}

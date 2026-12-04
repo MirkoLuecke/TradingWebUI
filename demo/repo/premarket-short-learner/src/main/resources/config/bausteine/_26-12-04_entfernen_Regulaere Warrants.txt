@@ -1,0 +1,1 @@
+Beispiel-Hinweis: Die Baustein-Pruefung vom 2026-12-04 ist durchgefallen (Frage 1: 8 Faelle 39,5 Punkte gegen 8 Faelle 45,2 Punkte). Vorschlag: Baustein entfernen.

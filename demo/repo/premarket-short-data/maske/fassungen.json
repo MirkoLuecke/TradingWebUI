@@ -1,0 +1,74 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "familien": [
+    {
+      "stamm": "prompt-3-bewertung",
+      "endung": ".txt",
+      "titel": "Prompt 3 – Bewertung",
+      "geltendeFassung": 2,
+      "geltendeDatei": "prompt-3-bewertung-02.txt",
+      "vorschlaege": [
+        {
+          "datei": "_26-12-03_prompt-3-bewertung-03.txt",
+          "zielDatei": "prompt-3-bewertung-03.txt",
+          "fassung": 3,
+          "grundlage": 2,
+          "grundlageDatei": "prompt-3-bewertung-02.txt",
+          "vorgeschlagenAm": "2026-12-03",
+          "herkunft": "Grundprompt-Kürzung",
+          "zusammenfassung": "Beispiel: zwei Zeilen zusammengefasst, gleiche Punkte bei kürzerem Prompt.",
+          "test": {
+            "faelle": 31,
+            "geltend": { "mittelPunkte": 41.2, "trefferSchlussProzent": 61, "trefferMaximumProzent": 70 },
+            "vorschlag": { "mittelPunkte": 41.0, "trefferSchlussProzent": 60, "trefferMaximumProzent": 71 },
+            "text": "Kürzung: höchstens 1 Punkt Verlust erlaubt."
+          }
+        },
+        {
+          "datei": "_26-12-04_prompt-3-bewertung-04.txt",
+          "zielDatei": "prompt-3-bewertung-04.txt",
+          "fassung": 4,
+          "grundlage": 2,
+          "grundlageDatei": "prompt-3-bewertung-02.txt",
+          "vorgeschlagenAm": "2026-12-04",
+          "herkunft": "Grundprompt-Verbesserung",
+          "zusammenfassung": "Beispiel: Schluss-Bereich soll in etwa 80 % der Fälle treffen und eher breiter werden.",
+          "test": {
+            "faelle": 31,
+            "geltend": { "mittelPunkte": 41.2, "trefferSchlussProzent": 61, "trefferMaximumProzent": 70 },
+            "vorschlag": { "mittelPunkte": 46.8, "trefferSchlussProzent": 77, "trefferMaximumProzent": 72 },
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "stamm": "prompt-8c-regel",
+      "endung": ".txt",
+      "titel": "Prompt 8c – Baustein-gegen-Schwäche",
+      "geltendeFassung": 1,
+      "geltendeDatei": "prompt-8c-regel-01.txt",
+      "vorschlaege": [
+        {
+          "datei": "_26-12-04_prompt-8c-regel-02.txt",
+          "zielDatei": "prompt-8c-regel-02.txt",
+          "fassung": 2,
+          "grundlage": 1,
+          "grundlageDatei": "prompt-8c-regel-01.txt",
+          "vorgeschlagenAm": "2026-12-04",
+          "herkunft": "von Hand",
+          "zusammenfassung": null,
+          "test": null
+        }
+      ]
+    },
+    {
+      "stamm": "prompt-10-regel-pruefung",
+      "endung": ".txt",
+      "titel": "Prompt 10 – Baustein-Bedingungen prüfen",
+      "geltendeFassung": 1,
+      "geltendeDatei": "prompt-10-regel-pruefung-01.txt",
+      "vorschlaege": []
+    }
+  ]
+}

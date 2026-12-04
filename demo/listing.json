@@ -1,0 +1,144 @@
+{
+ "": [
+  {
+   "name": "premarket-short-data",
+   "type": "dir"
+  },
+  {
+   "name": "premarket-short-learner",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-data": [
+  {
+   "name": "maske",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-data/maske": [
+  {
+   "name": "bausteine.json",
+   "type": "file"
+  },
+  {
+   "name": "echter-handel.json",
+   "type": "file"
+  },
+  {
+   "name": "fassungen.json",
+   "type": "file"
+  },
+  {
+   "name": "pruefer.json",
+   "type": "file"
+  },
+  {
+   "name": "status.json",
+   "type": "file"
+  },
+  {
+   "name": "strategie.json",
+   "type": "file"
+  }
+ ],
+ "premarket-short-learner": [
+  {
+   "name": "src",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-learner/src": [
+  {
+   "name": "main",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-learner/src/main": [
+  {
+   "name": "resources",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-learner/src/main/resources": [
+  {
+   "name": "config",
+   "type": "dir"
+  }
+ ],
+ "premarket-short-learner/src/main/resources/config": [
+  {
+   "name": "bausteine",
+   "type": "dir"
+  },
+  {
+   "name": "handels-strategie-01.properties",
+   "type": "file"
+  },
+  {
+   "name": "prompt-10-regel-pruefung-01.txt",
+   "type": "file"
+  },
+  {
+   "name": "prompt-3-bewertung-01.txt",
+   "type": "file"
+  },
+  {
+   "name": "prompt-3-bewertung-02.txt",
+   "type": "file"
+  },
+  {
+   "name": "prompt-8c-regel-01.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-03_prompt-3-bewertung-03.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_handels-strategie-02.properties",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_prompt-3-bewertung-04.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_prompt-8c-regel-02.txt",
+   "type": "file"
+  }
+ ],
+ "premarket-short-learner/src/main/resources/config/bausteine": [
+  {
+   "name": "Kein Unternehmensbericht.txt",
+   "type": "file"
+  },
+  {
+   "name": "Prefunded Warrants.txt",
+   "type": "file"
+  },
+  {
+   "name": "Regulaere Warrants.txt",
+   "type": "file"
+  },
+  {
+   "name": "Uebernahmeangebot.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-02_Kleiner Float.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_entfernen_Regulaere Warrants.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_Kein Unternehmensbericht.txt",
+   "type": "file"
+  },
+  {
+   "name": "_26-12-04_Reverse Split kuerzlich.txt",
+   "type": "file"
+  }
+ ]
+}

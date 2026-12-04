@@ -1,0 +1,5 @@
+// Beispieldatei der Demo. Baustein (Name = Dateiname): Freigegeben, Bedingung, Anweisung, Begruendung.
+Freigegeben: -
+Bedingung: The dossier reports a reverse stock split effective within the last 30 days.
+Anweisung: Example instruction: after a recent reverse split, allow wider Maximum ranges.
+Begruendung: Beispiel: Nach Reverse Split ist der Float klein, Ausschlaege sind groesser.

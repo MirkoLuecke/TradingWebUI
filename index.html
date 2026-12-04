@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Freigabe premarket-short</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Werkzeug-Oberfläche: Kopfleiste mit Reitern, links Liste, rechts Detail; schmal untereinander */
+:root{
+  --bg:#f4f6f6; --panel:#ffffff; --line:#d8dfdf; --fg:#1d2828; --muted:#5d6b6b;
+  --accent:#0f6b6b; --accent-soft:#e0efee;
+  --good:#1f7a3a; --good-soft:#e2f2e6; --warn:#9a6200; --warn-soft:#fbf0d9;
+  --bad:#b3261e; --bad-soft:#fbe4e2; --wait:#55607a; --wait-soft:#e8ebf3;
+  --add:#e3f4e6; --del:#fbe6e4;
+  --s1:#00917f; --s2:#c4610a; --s3:#6a4fb3;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121818; --panel:#1a2222; --line:#2c3838; --fg:#e3eaea; --muted:#98a6a6;
+  --accent:#5fc2bd; --accent-soft:#1d3433;
+  --good:#6fcf8b; --good-soft:#1b3023; --warn:#e5b45a; --warn-soft:#352a14;
+  --bad:#f08a80; --bad-soft:#3a1f1c; --wait:#a9b3cc; --wait-soft:#252b38;
+  --add:#1c3324; --del:#3b2120;
+  --s1:#1fa39b; --s2:#d97a2b; --s3:#8f78e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121818; --panel:#1a2222; --line:#2c3838; --fg:#e3eaea; --muted:#98a6a6;
+  --accent:#5fc2bd; --accent-soft:#1d3433;
+  --good:#6fcf8b; --good-soft:#1b3023; --warn:#e5b45a; --warn-soft:#352a14;
+  --bad:#f08a80; --bad-soft:#3a1f1c; --wait:#a9b3cc; --wait-soft:#252b38;
+  --add:#1c3324; --del:#3b2120;
+  --s1:#1fa39b; --s2:#d97a2b; --s3:#8f78e0; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.banner{border-radius:6px;padding:8px 12px;font-size:13.5px;border:1px solid}
+.banner.demo{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.banner.err{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:22px;font-weight:600;margin:0;text-wrap:balance}
+.who{font-family:var(--mono);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.hbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+nav button{font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--muted);cursor:pointer}
+nav button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent);font-weight:600}
+nav button:focus-visible,.item:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--accent);color:var(--panel);font-size:11.5px;font-weight:600;text-align:center}
+.grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.list{display:flex;flex-direction:column;gap:6px;min-width:0}
+.group{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 2px 0}
+.item{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--fg);min-width:0}
+.item[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.item.done{opacity:.65}
+.item .nm{font-weight:600;overflow-wrap:anywhere}
+.item .fn{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.p-new{background:var(--accent-soft);color:var(--accent)}
+.p-good{background:var(--good-soft);color:var(--good)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)}
+.p-wait{background:var(--wait-soft);color:var(--wait)}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.detail,.simple{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:480px){.detail,.simple{padding:14px}}
+.simple p{margin:0;max-width:75ch}
+.dh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.dh > div{min-width:0}
+.dh h2,.simple h2{margin:0 0 4px;font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-size:14px;font-weight:500;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.btn.small{font-size:13px;padding:4px 10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.confirm{background:var(--accent-soft);border-radius:6px;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.confirm ul{margin:0;padding-left:20px;font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.confirm .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section h3 .fname{text-transform:none;letter-spacing:0;font-family:var(--mono)}
+section h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
+.cond{font-family:var(--mono);font-size:13px;background:var(--bg);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.diff{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.diff div,.diff summary{padding:2px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff .a{background:var(--add)} .diff .d{background:var(--del)} .diff .c{color:var(--muted)}
+.diff .a::before{content:"+ ";color:var(--good)} .diff .d::before{content:"− ";color:var(--bad)} .diff .c::before{content:"  "}
+.diff details summary{cursor:pointer;color:var(--accent);background:var(--bg);list-style:none}
+.diff details summary::-webkit-details-marker{display:none}
+.diff details[open] summary{display:none}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.q{border:1px solid var(--line);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.q .t{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:600;flex-wrap:wrap}
+.q .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:12.5px}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.grp td{font-weight:600;background:var(--bg)}
+.tbl{overflow-x:auto}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.note{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-style:italic}
+.chart-box{position:relative}
+.chart-box svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.chart-box text{fill:var(--muted);font-family:var(--sans);font-size:12px}
+.chart-box text.lbl{fill:var(--fg);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:22px;height:8px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.tip b{display:block;margin-bottom:2px}
+.tip i{display:inline-block;width:10px;height:3px;margin-right:6px;vertical-align:middle;font-style:normal}
+details.day{border:1px solid var(--line);border-radius:6px}
+details.day > summary{cursor:pointer;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+details.day > summary b{font-weight:600}
+details.day > div{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;max-width:calc(100% - 32px);z-index:5;white-space:pre-wrap}
+.token{max-width:620px}
+.token label{font-weight:600;font-size:14px}
+.token input{font:inherit;font-family:var(--mono);font-size:13px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.token ol{margin:0;padding-left:20px}
+.report p{margin:0 0 10px;max-width:75ch;white-space:pre-wrap}
+.report ul{margin:0 0 10px;padding-left:20px;max-width:75ch}
+a{color:var(--accent)}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="banner-demo" class="banner demo" hidden><b>Demo.</b> Beispieldaten aus <code>demo/</code>. Die Knöpfe zeigen nur, welcher Commit entstehen würde.</div>
+  <header>
+    <div>
+      <h1>Freigabe premarket-short</h1>
+      <div class="who" id="who">Repo OptionScanner</div>
+    </div>
+    <div class="hbtns">
+      <button class="btn small" id="btn-reload" type="button">Neu laden</button>
+      <button class="btn small" id="btn-theme" type="button" aria-label="Hell oder dunkel umschalten">Hell/Dunkel</button>
+      <button class="btn small" id="btn-logout" type="button">Token entfernen</button>
+    </div>
+  </header>
+  <div id="banner-err" class="banner err" hidden></div>
+
+  <div id="view-token" class="simple token" hidden>
+    <h2>GitHub-Token eingeben</h2>
+    <p>Die Seite liest die Daten aus dem privaten Repo <b>MirkoLuecke/OptionScanner</b> und macht die Freigabe-Commits über die GitHub-Schnittstelle. Dafür braucht sie einen fine-grained Token. Er bleibt nur in diesem Browser gespeichert (localStorage) und geht nur an api.github.com.</p>
+    <ol class="note">
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Neuen fine-grained Token anlegen</a></li>
+      <li>Repository access: <i>Only select repositories</i> → <b>OptionScanner</b></li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+    </ol>
+    <div id="token-msg" class="banner err" hidden></div>
+    <form id="token-form" style="display:flex;flex-direction:column;gap:8px">
+      <label for="token-input">Token</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="actions"><button class="btn primary" type="submit">Speichern und laden</button></div>
+    </form>
+  </div>
+
+  <div id="main" hidden>
+    <nav role="tablist" id="tabs">
+      <button role="tab" type="button" data-tab="handel" aria-selected="true">Echter Handel</button>
+      <button role="tab" type="button" data-tab="bausteine" aria-selected="false">Bausteine<span class="count" id="cnt-bausteine" hidden></span></button>
+      <button role="tab" type="button" data-tab="prompts" aria-selected="false">Prompt-Fassungen<span class="count" id="cnt-prompts" hidden></span></button>
+      <button role="tab" type="button" data-tab="strategie" aria-selected="false">Handels-Strategie<span class="count" id="cnt-strategie" hidden></span></button>
+      <button role="tab" type="button" data-tab="status" aria-selected="false">Status<span class="count" id="cnt-status" hidden></span></button>
+      <button role="tab" type="button" data-tab="pruefer" aria-selected="false">Prüfer-Bericht</button>
+    </nav>
+    <div id="view-handel" class="simple"></div>
+    <div id="view-bausteine" class="grid" hidden><div class="list" id="b-list"></div><div class="detail" id="b-detail"></div></div>
+    <div id="view-prompts" class="grid" hidden><div class="list" id="p-list"></div><div class="detail" id="p-detail"></div></div>
+    <div id="view-strategie" class="simple" hidden></div>
+    <div id="view-status" class="simple" hidden></div>
+    <div id="view-pruefer" class="simple" hidden></div>
+  </div>
+  <div id="loading" class="note">Lade …</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+/* ===== Einstellungen ===== */
+const OWNER = "MirkoLuecke", REPO = "OptionScanner", BRANCH = "main";
+const CONFIG = "premarket-short-learner/src/main/resources/config";
+const MASKE = "premarket-short-data/maske";
+const FILES = ["status", "bausteine", "fassungen", "strategie", "echter-handel", "pruefer"];
+const TOKEN_KEY = "freigabe.githubToken";
+const THEME_KEY = "freigabe.theme";
+const STRATEGY_STEM = "handels-strategie";
+const params = new URLSearchParams(location.search);
+const DEMO = params.has("demo");
+const DEMO_EMPTY = params.get("demo") === "leer";
+const API = "https://api.github.com";
+
+/* ===== kleine Helfer ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ohne Speicher */ } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* ohne Speicher */ } }
+};
+const nf0 = new Intl.NumberFormat("de-DE", {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat("de-DE", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const num1 = v => v == null ? "–" : nf1.format(v);
+const int = v => v == null ? "–" : nf0.format(v);
+const usd = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf0.format(Math.abs(v));
+const sgnCls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+const pct = v => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf1.format(Math.abs(v)).replace(/,0$/, "") + " %";
+const range = r => r ? pct(r.von).replace(" %", "") + " … " + pct(r.bis) : "–";
+function day(d) { if (!d) return "–"; const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d); return m ? `${m[3]}.${m[2]}.${m[1]}` : d; }
+function dayShort(d) { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? `${m[3]}.${m[2]}.` : (d || "–"); }
+function dateTime(t) {
+  if (!t) return "–"; const d = new Date(t); if (isNaN(d)) return t;
+  return d.toLocaleString("de-DE", {day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"});
+}
+const nyFmt = new Intl.DateTimeFormat("de-DE", {timeZone: "America/New_York", hour: "2-digit", minute: "2-digit"});
+function nyTime(t) { if (!t) return "–"; const d = new Date(t); return isNaN(d) ? t : nyFmt.format(d); }
+const sideName = s => s === "SHORT" ? "Short" : s === "LONG" ? "Long" : "–";
+const base = p => p.split("/").pop();
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+const cfg = rel => CONFIG + "/" + rel;
+const PREFIX = /^_(\d\d)-(\d\d)-(\d\d)_(.+)$/;
+function prefixDate(name) { const m = PREFIX.exec(name); return m ? `20${m[1]}-${m[2]}-${m[3]}` : null; }
+
+let toastTimer;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 6000); }
+
+/* ===== Zugriff: GitHub-API oder Demo ===== */
+class ApiError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+class UserError extends Error {}
+
+function utf8FromBase64(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+
+const github = {
+  token: null,
+  async call(path, opts = {}) {
+    const headers = {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + this.token};
+    if (opts.body) headers["Content-Type"] = "application/json";
+    let res;
+    try { res = await fetch(API + path, {method: opts.method || "GET", headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: "no-store"}); }
+    catch (e) { throw new ApiError(0, "Keine Verbindung zu api.github.com (" + e.message + ")"); }
+    if (!res.ok) {
+      let msg = res.statusText;
+      try { const j = await res.json(); if (j && j.message) msg = j.message; } catch (e) { /* kein JSON */ }
+      if (res.status === 403 && res.headers.get("x-ratelimit-remaining") === "0") msg = "API-Limit erreicht, bitte später erneut versuchen";
+      throw new ApiError(res.status, msg);
+    }
+    return res.status === 204 ? null : res.json();
+  },
+  repo(p) { return `/repos/${OWNER}/${REPO}${p}`; },
+  async checkAccess() { await this.call(this.repo("")); },
+  /** @return {text, sha} oder null, wenn die Datei fehlt */
+  async readFile(path, ref = BRANCH) {
+    let j;
+    try { j = await this.call(this.repo(`/contents/${encPath(path)}?ref=${encodeURIComponent(ref)}`)); }
+    catch (e) { if (e.status === 404) return null; throw e; }
+    if (Array.isArray(j) || j.type !== "file") throw new ApiError(0, path + " ist keine Datei");
+    let b64 = j.content;
+    if ((!b64 || j.encoding !== "base64") && j.size > 0) {  // Dateien über 1 MB: Inhalt über die Blob-API
+      const blob = await this.call(this.repo(`/git/blobs/${j.sha}`));
+      b64 = blob.content;
+    }
+    return {text: b64 ? utf8FromBase64(b64) : "", sha: j.sha};
+  },
+  /** @return Blob-SHA oder null */
+  async fileSha(path, ref) {
+    try { const j = await this.call(this.repo(`/contents/${encPath(path)}?ref=${encodeURIComponent(ref)}`)); return Array.isArray(j) ? null : j.sha; }
+    catch (e) { if (e.status === 404) return null; throw e; }
+  },
+  /** @return Liste {name, type} oder null, wenn der Ordner fehlt */
+  async list(dir) {
+    try { const j = await this.call(this.repo(`/contents/${encPath(dir)}?ref=${BRANCH}`)); return Array.isArray(j) ? j.map(e => ({name: e.name, type: e.type})) : null; }
+    catch (e) { if (e.status === 404) return null; throw e; }
+  },
+  /** Ein Commit über die Git-Data-API; bei 409/422 beim Ref-Update einmal neu von vorn. */
+  async commit(action) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ref = await this.call(this.repo(`/git/ref/heads/${BRANCH}`));
+      const head = ref.object.sha;
+      const commit = await this.call(this.repo(`/git/commits/${head}`));
+      const tree = await this.treeEntries(action, head);
+      const newTree = await this.call(this.repo("/git/trees"), {method: "POST", body: {base_tree: commit.tree.sha, tree}});
+      const newCommit = await this.call(this.repo("/git/commits"), {method: "POST", body: {message: action.message, tree: newTree.sha, parents: [head]}});
+      try {
+        await this.call(this.repo(`/git/refs/heads/${BRANCH}`), {method: "PATCH", body: {sha: newCommit.sha, force: false}});
+        return newCommit.sha;
+      } catch (e) {
+        if ((e.status === 409 || e.status === 422) && attempt === 0) continue;
+        if (e.status === 409 || e.status === 422) throw new UserError("Der Branch hat sich zweimal während der Aktion geändert (Learner pusht gerade?). Bitte neu laden und erneut versuchen.");
+        throw e;
+      }
+    }
+  },
+  async treeEntries(action, head) {
+    const entries = [];
+    for (const op of action.ops) {
+      if (op.op === "rename") {
+        const sha = await this.fileSha(op.from, head);
+        if (!sha) throw new UserError(`${base(op.from)} existiert nicht mehr. Schon erledigt? Bitte neu laden.`);
+        if (!op.overwrite && await this.fileSha(op.to, head)) throw new UserError(`${base(op.to)} existiert schon. Nichts geändert.`);
+        entries.push({path: op.to, mode: "100644", type: "blob", sha});
+        entries.push({path: op.from, mode: "100644", type: "blob", sha: null});
+      } else if (op.op === "delete") {
+        const sha = await this.fileSha(op.path, head);
+        if (!sha) { if (op.optional) continue; throw new UserError(`${base(op.path)} existiert nicht mehr. Schon erledigt? Bitte neu laden.`); }
+        entries.push({path: op.path, mode: "100644", type: "blob", sha: null});
+      }
+    }
+    if (!entries.length) throw new UserError("Nichts zu ändern: die Dateien existieren nicht mehr.");
+    return entries;
+  }
+};
+
+const demo = {
+  listing: null,
+  async checkAccess() {},
+  async readFile(path) {
+    if (DEMO_EMPTY && path.startsWith(MASKE + "/")) return null;
+    const res = await fetch("demo/repo/" + encPath(path), {cache: "no-store"});
+    if (res.status === 404) return null;
+    if (!res.ok) throw new ApiError(res.status, res.statusText);
+    return {text: await res.text(), sha: "demo"};
+  },
+  async list(dir) {
+    if (!this.listing) { const r = await fetch("demo/listing.json", {cache: "no-store"}); this.listing = await r.json(); }
+    return this.listing[dir] || null;
+  },
+  async commit() { return null; }
+};
+
+const api = DEMO ? demo : github;
+
+/* ===== Zustand ===== */
+const state = {
+  data: {},          // Name -> {value} | {missing:true} | {error}
+  cfgList: null,     // Dateien im Konfigurationsordner
+  bList: null,       // Dateien in bausteine/
+  texts: new Map(),  // Pfad -> Promise<{text}|null>
+  tab: "handel",
+  selB: null, selP: null,
+  pending: null      // laufende Aktion
+};
+
+function readText(path) {
+  if (!state.texts.has(path)) state.texts.set(path, api.readFile(path).catch(e => { state.texts.delete(path); throw e; }));
+  return state.texts.get(path);
+}
+
+function authProblem(e) { return e instanceof ApiError && (e.status === 401 || e.status === 403 || e.status === 404); }
+
+async function loadAll() {
+  $("loading").hidden = false;
+  $("banner-err").hidden = true;
+  state.texts.clear();
+  if (!DEMO) {
+    github.token = store.get(TOKEN_KEY);
+    if (!github.token) { showToken(null); return; }
+    try { await github.checkAccess(); }
+    catch (e) {
+      if (e.status === 401) { showToken("Der Token ist ungültig oder abgelaufen (401). Bitte einen neuen eingeben."); return; }
+      if (e.status === 404 || e.status === 403) { showToken(`Mit diesem Token ist ${OWNER}/${REPO} nicht erreichbar (${e.status}). Prüfen: Repository access „Only select repositories“ mit OptionScanner und Contents: Read and write.`); return; }
+      showMain(); showError("Laden fehlgeschlagen: " + e.message); $("loading").hidden = true; return;
+    }
+  }
+  showMain();
+  const jobs = FILES.map(async f => {
+    try {
+      const r = await api.readFile(`${MASKE}/${f}.json`);
+      if (!r) return [f, {missing: true}];
+      try { return [f, {value: JSON.parse(r.text)}]; }
+      catch (e) { return [f, {error: `${f}.json ist kein gültiges JSON: ${e.message}`}]; }
+    } catch (e) { return [f, {error: e.message, status: e.status}]; }
+  });
+  const lists = Promise.all([api.list(CONFIG).catch(e => ({error: e})), api.list(CONFIG + "/bausteine").catch(e => ({error: e}))]);
+  const results = await Promise.all(jobs);
+  const [cl, bl] = await lists;
+  state.data = Object.fromEntries(results);
+  state.cfgList = cl && !cl.error ? cl : null;
+  state.bList = bl && !bl.error ? bl : null;
+  const errs = results.filter(r => r[1].error).map(r => r[1]);
+  if (errs.some(e => e.status === 401)) { showToken("Der Token ist ungültig oder abgelaufen (401)."); return; }
+  if (cl && cl.error) showError("Konfigurationsordner nicht lesbar: " + cl.error.message);
+  else if (!state.cfgList) showError("Konfigurationsordner nicht gefunden: " + CONFIG);
+  $("loading").hidden = true;
+  renderAll();
+}
+
+function showToken(msg) {
+  $("main").hidden = true; $("loading").hidden = true;
+  $("view-token").hidden = false;
+  $("token-msg").hidden = !msg; $("token-msg").textContent = msg || "";
+  $("token-input").value = "";
+  $("token-input").focus();
+}
+function showMain() { $("view-token").hidden = true; $("main").hidden = false; }
+function showError(msg) { const b = $("banner-err"); b.textContent = msg; b.hidden = false; }
+
+/* ===== Daten zusammenführen ===== */
+function fileSet(list) { return list ? new Set(list.filter(e => e.type === "file").map(e => e.name)) : null; }
+
+function noData(name) {
+  const d = state.data[name];
+  if (!d) return '<p class="empty">Lade …</p>';
+  if (d.missing) return `<p class="empty">Noch keine Daten (${esc(name)}.json fehlt; der erste Abendlauf legt sie an).</p>`;
+  if (d.error) return `<p class="banner err">${esc(name)}.json nicht lesbar: ${esc(d.error)}</p>`;
+  return null;
+}
+
+/** Bausteine: JSON-Einträge plus Dateien, die seit dem Abendlauf dazugekommen oder verschwunden sind. */
+function bausteinItems() {
+  const json = state.data.bausteine && state.data.bausteine.value ? state.data.bausteine.value.bausteine || [] : [];
+  const files = fileSet(state.bList);
+  const has = rel => files ? files.has(base(rel)) : true;
+  const items = [];
+  const seen = new Set();
+  for (const b of json) {
+    const it = Object.assign({}, b, {id: b.datei});
+    seen.add(base(b.datei)); if (b.hinweisDatei) seen.add(base(b.hinweisDatei));
+    if (!has(b.datei)) { it.erledigt = true; }
+    else if (b.art === "entfernen" && b.hinweisDatei && !has(b.hinweisDatei)) { it.art = "freigegeben"; it.hinweisErledigt = true; }
+    items.push(it);
+  }
+  if (files) {
+    for (const name of files) {
+      if (seen.has(name) || !name.endsWith(".txt")) continue;
+      const m = PREFIX.exec(name);
+      if (m && m[4].startsWith("entfernen_")) {
+        const bname = m[4].slice("entfernen_".length, -4);
+        const ex = items.find(i => !i.erledigt && i.datei === "bausteine/" + bname + ".txt");
+        if (ex) { ex.art = "entfernen"; ex.hinweisDatei = "bausteine/" + name; ex.vorgeschlagenAm = prefixDate(name); continue; }
+        if (!files.has(bname + ".txt")) continue;
+        items.push({id: "bausteine/" + bname + ".txt", name: bname, art: "entfernen", datei: "bausteine/" + bname + ".txt", hinweisDatei: "bausteine/" + name,
+          vorgeschlagenAm: prefixDate(name), status: "noch keine Prüfdaten", ohneDaten: true, handelsbilanz: [], verlauf: []});
+        seen.add(bname + ".txt");
+      } else if (m) {
+        const bname = m[4].slice(0, -4);
+        items.push({id: "bausteine/" + name, name: bname, art: "vorschlag", datei: "bausteine/" + name,
+          geltendeDatei: files.has(bname + ".txt") ? "bausteine/" + bname + ".txt" : null, vorgeschlagenAm: prefixDate(name),
+          status: "noch keine Prüfdaten", ohneDaten: true, handelsbilanz: [], verlauf: []});
+      } else {
+        items.push({id: "bausteine/" + name, name: name.slice(0, -4), art: "freigegeben", datei: "bausteine/" + name,
+          status: "noch keine Prüfdaten", ohneDaten: true, handelsbilanz: [], verlauf: []});
+      }
+    }
+  }
+  return items;
+}
+
+const VERSIONED = /^(.+)-(\d{2,})(\.[^.]+)$/;
+/** Fassungs-Familien aus fassungen.json (ohne Handels-Strategie) plus Vorschläge aus dem Ordner. */
+function promptFamilies() {
+  const json = state.data.fassungen && state.data.fassungen.value ? state.data.fassungen.value.familien || [] : [];
+  const files = fileSet(state.cfgList);
+  const fams = new Map();
+  for (const f of json) {
+    if (f.stamm === STRATEGY_STEM) continue;
+    fams.set(f.stamm + f.endung, Object.assign({}, f, {vorschlaege: (f.vorschlaege || []).map(v => Object.assign({}, v, {stamm: f.stamm, erledigt: files ? !files.has(v.datei) : false}))}));
+  }
+  if (files) {
+    for (const name of files) {
+      const pm = PREFIX.exec(name);
+      const plain = pm ? pm[4] : name;
+      const vm = VERSIONED.exec(plain);
+      if (!vm || vm[1] === STRATEGY_STEM) continue;
+      const key = vm[1] + vm[3];
+      if (!fams.has(key)) fams.set(key, {stamm: vm[1], endung: vm[3], titel: vm[1], geltendeFassung: null, geltendeDatei: null, vorschlaege: []});
+      const f = fams.get(key);
+      const n = parseInt(vm[2], 10);
+      if (!pm) {
+        if (f._maxSeen == null || n > f._maxSeen) { f._maxSeen = n; f._maxFile = name; }
+      } else if (!f.vorschlaege.some(v => v.datei === name)) {
+        f.vorschlaege.push({datei: name, zielDatei: plain, fassung: n, grundlage: null, grundlageDatei: null, vorgeschlagenAm: prefixDate(name),
+          herkunft: null, zusammenfassung: null, test: null, stamm: vm[1], ohneDaten: true});
+      }
+    }
+    for (const f of fams.values()) {  // geltende Fassung aus dem Ordner (kann seit dem Abendlauf neu sein)
+      if (f._maxFile) { f.geltendeFassungJetzt = f._maxSeen; f.geltendeDateiJetzt = f._maxFile; }
+      f.vorschlaege.sort((a, b) => a.fassung - b.fassung);
+    }
+  }
+  return [...fams.values()];
+}
+
+function strategyProposals() {
+  const v = state.data.strategie && state.data.strategie.value;
+  const files = fileSet(state.cfgList);
+  const out = (v && v.vorschlaege || []).map(p => Object.assign({}, p, {erledigt: files ? !files.has(p.datei) : false}));
+  let current = v && v.geltend ? v.geltend.datei : null;
+  if (files) {
+    let max = -1;
+    for (const name of files) {
+      const pm = PREFIX.exec(name); const plain = pm ? pm[4] : name; const vm = VERSIONED.exec(plain);
+      if (!vm || vm[1] !== STRATEGY_STEM) continue;
+      const n = parseInt(vm[2], 10);
+      if (!pm) { if (n > max) { max = n; current = name; } }
+      else if (!out.some(p => p.datei === name)) out.push({fassung: n, datei: name, zielDatei: plain, grundlage: null, vorgeschlagenAm: prefixDate(name), begruendung: null, seiten: null, ohneDaten: true});
+    }
+  }
+  out.sort((a, b) => a.fassung - b.fassung);
+  return {list: out, currentFile: current};
+}
+
+/* ===== Aktionen ===== */
+function actionApprove(from, to, overwrite) {
+  return {label: "Freigeben", message: "Freigabe: " + base(to), ops: [{op: "rename", from: cfg(from), to: cfg(to), overwrite: !!overwrite}]};
+}
+function actionReject(path) {
+  return {label: "Ablehnen", message: "Abgelehnt: " + base(path), ops: [{op: "delete", path: cfg(path)}]};
+}
+function actionRemove(name, file, hint) {
+  return {label: "Entfernen", message: "Entfernt: " + name, ops: [{op: "delete", path: cfg(file)}].concat(hint ? [{op: "delete", path: cfg(hint), optional: true}] : [])};
+}
+
+const actionsById = new Map();
+let actionSeq = 0;
+function actionButton(text, cls, action) {
+  const id = "a" + (++actionSeq); actionsById.set(id, action);
+  return `<button class="btn ${cls}" type="button" data-action="${id}">${esc(text)}</button>`;
+}
+function describeOp(op) {
+  if (op.op === "rename") return `${op.overwrite ? "ersetzen" : "umbenennen"}: ${op.from} → ${op.to}`;
+  return `löschen: ${op.path}${op.optional ? " (falls vorhanden)" : ""}`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-action]"); if (!b) return;
+  const action = actionsById.get(b.dataset.action); if (!action) return;
+  const host = b.closest(".detail,.simple,.card") || b.parentElement;
+  let box = host.querySelector(":scope > .confirm-slot");
+  if (!box) { box = document.createElement("div"); box.className = "confirm-slot"; host.appendChild(box); }
+  box.innerHTML = `<div class="confirm" role="alertdialog" aria-label="Aktion bestätigen">
+    <div><b>${esc(action.label)}?</b> Es entsteht ein Commit auf <code>${esc(BRANCH)}</code> im Repo ${esc(REPO)}:</div>
+    <div class="mono">„${esc(action.message)}“</div>
+    <ul>${action.ops.map(o => `<li>${esc(describeOp(o))}</li>`).join("")}</ul>
+    <div class="row"><button class="btn primary" type="button" data-ok>Bestätigen</button><button class="btn" type="button" data-no>Abbrechen</button><span class="note" data-msg></span></div></div>`;
+  box.scrollIntoView({block: "nearest", behavior: "smooth"});
+  box.querySelector("[data-no]").onclick = () => { box.innerHTML = ""; };
+  box.querySelector("[data-ok]").onclick = async () => {
+    if (state.pending) return;
+    const okBtn = box.querySelector("[data-ok]"), noBtn = box.querySelector("[data-no]"), msg = box.querySelector("[data-msg]");
+    okBtn.disabled = noBtn.disabled = true; msg.textContent = "Commit läuft …";
+    state.pending = action;
+    try {
+      if (DEMO) {
+        box.innerHTML = "";
+        toast("Demo: kein Commit ausgeführt. Er hieße „" + action.message + "“ mit\n" + action.ops.map(describeOp).join("\n"));
+      } else {
+        await github.commit(action);
+        box.innerHTML = "";
+        toast("Commit erstellt: " + action.message);
+        await loadAll();
+      }
+    } catch (err) {
+      okBtn.disabled = noBtn.disabled = false;
+      let text = err.message;
+      if (err instanceof ApiError) {
+        if (err.status === 401) text = "Token ungültig oder abgelaufen (401).";
+        else if (err.status === 403 || err.status === 404) text = `Kein Schreibrecht (${err.status}). Der Token braucht Contents: Read and write für OptionScanner.`;
+        else text = `GitHub meldet ${err.status}: ${err.message}`;
+      }
+      msg.innerHTML = `<span class="neg">${esc(text)}</span>`;
+    } finally { state.pending = null; }
+  };
+});
+
+/* ===== Zeilen-Diff ===== */
+function lineDiff(aText, bText) {
+  const a = aText == null ? [] : aText.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  const b = bText == null ? [] : bText.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  let s = 0; while (s < a.length && s < b.length && a[s] === b[s]) s++;
+  let ea = a.length, eb = b.length; while (ea > s && eb > s && a[ea - 1] === b[eb - 1]) { ea--; eb--; }
+  const A = a.slice(s, ea), B = b.slice(s, eb), n = A.length, m = B.length;
+  const mid = [];
+  if (n * m > 4e6) { A.forEach(t => mid.push(["d", t])); B.forEach(t => mid.push(["a", t])); }
+  else {
+    const w = m + 1, L = new Uint32Array((n + 1) * w);
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+      L[i * w + j] = A[i] === B[j] ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { mid.push(["c", A[i]]); i++; j++; }
+      else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) mid.push(["d", A[i++]]);
+      else mid.push(["a", B[j++]]);
+    }
+    while (i < n) mid.push(["d", A[i++]]);
+    while (j < m) mid.push(["a", B[j++]]);
+  }
+  return a.slice(0, s).map(t => ["c", t]).concat(mid, a.slice(ea).map(t => ["c", t]));
+}
+function renderDiff(lines, ctx = 3) {
+  if (!lines.length) return '<p class="note">Leere Datei.</p>';
+  const changed = lines.some(l => l[0] !== "c");
+  let html = "", i = 0;
+  const line = l => `<div class="${l[0]}">${esc(l[1]) || " "}</div>`;
+  while (i < lines.length) {
+    if (lines[i][0] !== "c" || !changed) { html += line(lines[i]); i++; continue; }
+    let j = i; while (j < lines.length && lines[j][0] === "c") j++;
+    const run = lines.slice(i, j), head = i === 0 ? 0 : ctx, tail = j === lines.length ? 0 : ctx;
+    if (run.length > head + tail + 2) {
+      html += run.slice(0, head).map(line).join("");
+      const hidden = run.slice(head, run.length - tail);
+      html += `<details><summary>… ${hidden.length} unveränderte Zeilen zeigen</summary>${hidden.map(line).join("")}</details>`;
+      html += run.slice(run.length - tail).map(line).join("");
+    } else html += run.map(line).join("");
+    i = j;
+  }
+  return `<div class="diff">${html}</div>${changed ? "" : '<p class="note">Kein Unterschied.</p>'}`;
+}
+/** Lädt beide Dateien und setzt den Diff in das Element mit der Id. */
+async function fillDiff(elId, oldPath, newPath, mode) {
+  const el = () => document.getElementById(elId);
+  try {
+    const [o, n] = await Promise.all([oldPath ? readText(oldPath) : null, newPath ? readText(newPath) : null]);
+    if (!el()) return;
+    if (oldPath && !o) { el().innerHTML = `<p class="note">${esc(base(oldPath))} nicht gefunden.</p>` + (n ? renderDiff(lineDiff(null, n.text)) : ""); return; }
+    if (newPath && !n) { el().innerHTML = `<p class="note">${esc(base(newPath))} existiert nicht mehr (seit dem Abendlauf erledigt?).</p>`; return; }
+    let lines;
+    if (mode === "plain") lines = (n.text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n")).map(t => ["c", t]);
+    else lines = lineDiff(o ? o.text : null, n ? n.text : null);
+    el().innerHTML = renderDiff(lines);
+  } catch (e) {
+    if (el()) el().innerHTML = `<p class="neg">Datei nicht lesbar: ${esc(e.message)}</p>`;
+  }
+}
+
+/* ===== Diagramm (Linien, eine Achse, Hover mit Fadenkreuz) ===== */
+function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
+let chartSeq = 0;
+/** Breite des Diagramms in Pixeln, damit Schrift in jeder Breite gleich groß bleibt. */
+function chartWidth(narrow) { const w = $("main").clientWidth || window.innerWidth - 32; return (window.innerWidth <= 760 ? w : (narrow ? w - 356 : w)) - 40; }
+function lineChart(opt) {
+  const {labels, series, fmt, aria} = opt;
+  const id = "ch" + (++chartSeq);
+  const W = Math.round(Math.max(300, Math.min(1100, chartWidth(opt.narrow)))), H = W < 500 ? 200 : 240, L = 52, R = series.length > 1 ? 104 : 20, T = 12, Bm = 26;
+  const vals = series.flatMap(s => s.values).filter(v => v != null);
+  if (!labels.length || !vals.length) return '<p class="note">Noch kein Verlauf.</p>';
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  if (lo === hi) hi = lo + 1;
+  const step = niceStep((hi - lo) / 4); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => labels.length === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (labels.length - 1);
+  const y = v => T + (hi - v) * (H - T - Bm) / (hi - lo);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" id="${id}">`;
+  for (let g = lo; g <= hi + step / 2; g += step) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)" stroke-width="${Math.abs(g) < step / 1e6 ? 1.5 : 1}"/>`;
+    s += `<text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${esc(fmt(Math.abs(g) < step / 1e6 ? 0 : g))}</text>`;
+  }
+  const every = Math.max(1, Math.ceil(labels.length / 8));
+  labels.forEach((lb, i) => { if (i % every === 0 || i === labels.length - 1) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${esc(lb)}</text>`; });
+  const ends = [];
+  for (const se of series) {
+    let seg = [];
+    const flush = () => { if (seg.length > 1) s += `<polyline points="${seg.join(" ")}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" ${se.dash ? 'stroke-dasharray="6 4"' : ""}/>`; seg = []; };
+    se.values.forEach((v, i) => { if (v == null) flush(); else seg.push(`${x(i)},${y(v)}`); });
+    flush();
+    let last = -1; se.values.forEach((v, i) => { if (v != null) last = i; });
+    if (last >= 0) {
+      s += `<circle cx="${x(last)}" cy="${y(se.values[last])}" r="4" fill="${se.color}" stroke="var(--panel)" stroke-width="2"/>`;
+      ends.push({y: y(se.values[last]), name: se.name, x: x(last)});
+    }
+  }
+  if (series.length > 1) {  // direkte Beschriftung am Ende, ohne Überlappung
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    ends.forEach(e => { s += `<text class="lbl" x="${W - R + 8}" y="${e.y + 4}">${esc(e.name)}</text>`; });
+  }
+  s += `<line class="cross" x1="0" x2="0" y1="${T}" y2="${H - Bm}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${L - 10}" y="0" width="${W - L - R + 20}" height="${H}" fill="transparent" data-hit/>`;
+  s += "</svg>";
+  const legend = series.length > 1 ? `<div class="legend">${series.map(se => `<span><svg viewBox="0 0 22 8" aria-hidden="true"><line x1="1" x2="21" y1="4" y2="4" stroke="${se.color}" stroke-width="2.5" ${se.dash ? 'stroke-dasharray="5 3"' : ""}/></svg>${esc(se.name)}</span>`).join("")}</div>` : "";
+  setTimeout(() => bindChart(id, opt, x, W), 0);
+  return `${legend}<div class="chart-box" style="position:relative">${s}<div class="tip" hidden></div></div>`;
+}
+function bindChart(id, opt, x, W) {
+  const svg = document.getElementById(id); if (!svg) return;
+  const box = svg.parentElement, tip = box.querySelector(".tip"), cross = svg.querySelector(".cross");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    let best = 0, bd = Infinity; opt.labels.forEach((_, i) => { const d = Math.abs(x(i) - sx); if (d < bd) { bd = d; best = i; } });
+    cross.setAttribute("x1", x(best)); cross.setAttribute("x2", x(best)); cross.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${esc(opt.tipLabels ? opt.tipLabels[best] : opt.labels[best])}</b>` + opt.series.map(se => `<div><i style="background:${se.color}"></i>${esc(se.name)}: ${esc(se.values[best] == null ? "–" : opt.fmtTip(se.values[best]))}</div>`).join("");
+    tip.hidden = false;
+    const px = x(best) * r.width / W, bw = box.clientWidth, tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(bw - tw, px + 12 > bw - tw ? px - tw - 12 : px + 12)) + "px";
+    tip.style.top = "4px";
+  };
+  const leave = () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move); svg.addEventListener("pointerleave", leave);
+}
+
+/* ===== Ansicht: Echter Handel ===== */
+function bilanzNote(b) { return b ? `${int(b.trades)} Trades, ${int(b.ausgefuehrt)} ausgeführt, ${int(b.imGewinn)} im Gewinn` : ""; }
+function renderHandel() {
+  const el = $("view-handel"); const nd = noData("echter-handel");
+  if (nd) { el.innerHTML = `<h2>Echter Handel</h2>${nd}`; return; }
+  const v = state.data["echter-handel"].value, sum = v.summe || {};
+  const card = (t, b) => `<div class="q"><div class="t">${t} <span class="big ${sgnCls(b && b.gewinnUsd)}">${b ? usd(b.gewinnUsd) + " USD" : "–"}</span></div><div class="note">${bilanzNote(b)}</div></div>`;
+  const k = v.kurve || [];
+  const chart = lineChart({
+    labels: k.map(p => dayShort(p.tag)), tipLabels: k.map(p => day(p.tag)), aria: "Kumulierte Bilanz je Handelstag",
+    fmt: g => nf0.format(g), fmtTip: g => usd(g) + " USD",
+    series: [
+      {name: "Gesamt", values: k.map(p => p.gesamtUsd), color: "var(--s1)"},
+      {name: "Short", values: k.map(p => p.shortUsd), color: "var(--s2)"},
+      {name: "Long", values: k.map(p => p.longUsd), color: "var(--s3)"},
+    ].concat(k.some(p => p.rueckwirkendUsd != null) ? [{name: "Heute rückw.", values: k.map(p => p.rueckwirkendUsd), color: "var(--muted)", dash: true}] : [])
+  });
+  const rw = v.rueckwirkend;
+  const rwLine = rw ? `<p class="note">Zum Vergleich, heutiger Stand rückwirkend auf alle ${int(rw.faelle)} Fälle: <b class="${sgnCls(rw.gesamt && rw.gesamt.gewinnUsd)}">${usd(rw.gesamt && rw.gesamt.gewinnUsd)} USD</b> bei ${int(rw.gesamt && rw.gesamt.trades)} Trades (Short ${usd(rw.SHORT && rw.SHORT.gewinnUsd)}, Long ${usd(rw.LONG && rw.LONG.gewinnUsd)}) · ${int(rw.ersatzFaelle)} von ${int(rw.faelle)} Fällen mit der Morgen-Schätzung als Ersatz · Bausteine: ${esc((rw.bausteine || []).join(", ") || "keine")} · Strategie ${esc(rw.strategieDatei || "–")} · ohne KI-Aufrufe, nur aus gespeicherten Ergebnissen.</p>` : '<p class="note">Keine Vergleichszeile „heutiger Stand rückwirkend“ (nichts freigegeben).</p>';
+  const halted = (v.handelsstopp || []).length ? `<p class="note">Handelsstopp, Ergebnis unbekannt (in keiner Summe): ${v.handelsstopp.map(h => `${esc(h.symbol)} ${dayShort(h.tag)} (${sideName(h.seite)}${h.ausgefuehrt ? " ausgeführt" : ""})`).join(", ")}</p>` : "";
+  const days = (v.tage || []).map((t, i) => {
+    const rows = (t.entscheidungen || []).map(e => {
+      const r = e.ergebnis;
+      let res = "–", cls = "";
+      if (e.handelsstopp) res = "Handelsstopp, unbekannt";
+      else if (r && r.ausstieg === "NOT_FILLED") res = "nicht ausgeführt";
+      else if (r) { res = usd(r.gewinnUsd); cls = sgnCls(r.gewinnUsd); }
+      const exit = r && r.ausstieg !== "NOT_FILLED" && !e.handelsstopp ? ({TAKE_PROFIT: "Take-Profit", STOP_LOSS: "Stop-Loss", CLOSE: "Schluss", ZEIT: "feste Zeit"}[r.ausstieg] || r.ausstieg) + (r.ausstiegZeit ? " " + nyTime(r.ausstiegZeit) : "") : "";
+      return `<tr><td>${nyTime(e.zeit)}</td><td><b>${esc(e.symbol)}</b></td><td>${e.gehandelt ? sideName(e.seite) : "kein Trade" + (e.seite ? " (" + sideName(e.seite) + ")" : "")}</td><td>${esc((e.bausteine || []).join(", ") || "–")}</td><td>${e.gehandelt && e.order ? esc(e.order.text) : esc(e.grund || "–")}</td><td>${esc(exit) || "–"}</td><td class="n ${cls}">${esc(res)}</td></tr>`;
+    }).join("");
+    const strat = t.strategie ? ["SHORT", "LONG"].filter(s => t.strategie[s]).map(s => `${sideName(s)}: ${esc(t.strategie[s])}`).join(" · ") : "";
+    return `<details class="day" ${i === 0 ? "open" : ""}><summary><b>${day(t.tag)}</b><span class="note">${(t.entscheidungen || []).length} Fälle · ${bilanzNote(t.bilanz)}</span><span class="${sgnCls(t.bilanz && t.bilanz.gewinnUsd)}">${usd(t.bilanz && t.bilanz.gewinnUsd)} USD</span></summary>
+      <div><div class="note">Bausteine an diesem Morgen: ${esc((t.bausteine || []).join(", ") || "keine")} · Strategie ${esc(t.strategieDatei || "–")}${strat ? `<br><span class="mono">${strat}</span>` : ""}</div>
+      <div class="tbl"><table><tr><th>Uhrzeit NY</th><th>Aktie</th><th>Entscheidung</th><th>Bausteine</th><th>Order / Grund</th><th>Ausstieg</th><th class="n">Ergebnis USD</th></tr>${rows || '<tr><td colspan="7" class="empty">keine Fälle</td></tr>'}</table></div></div></details>`;
+  }).join("");
+  el.innerHTML = `<div class="dh"><div><h2>Echter Handel${v.seit ? " seit " + day(v.seit) : ""}</h2>
+      <div class="note">Die gespeicherten Morgen-Entscheidungen, jeder Tag mit den Bausteinen und der Strategie, die an diesem Morgen galten. Einsatz ${int(v.einsatzUsd)} USD je Trade. Stand ${dateTime(v.erstellt)}.</div></div></div>
+    <div class="qs">${card("Gesamt", sum.gesamt)}${card("Short", sum.SHORT)}${card("Long", sum.LONG)}</div>
+    <section><h3>Bilanz kumuliert je Handelstag (USD)</h3>${chart}</section>
+    ${rwLine}${halted}
+    <section><h3>Tagebuch</h3><div style="display:flex;flex-direction:column;gap:8px">${days || '<p class="empty">Noch keine Entscheidungen.</p>'}</div></section>`;
+}
+
+/* ===== Ansicht: Bausteine ===== */
+function statusPill(st) {
+  if (!st) return "";
+  const s = String(st);
+  const cls = s === "bestanden" ? "p-good" : s === "durchgefallen" ? "p-bad" : s.startsWith("wartet") ? "p-wait" : s === "trifft nie zu" ? "p-warn" : "p-warn";
+  return `<span class="pill ${cls}">${esc(s === "bestanden" ? "Prüfung bestanden" : s === "durchgefallen" ? "Prüfung durchgefallen" : s.replace(/([Ff])aell/g, "$1äll"))}</span>`;
+}
+function bPills(b) {
+  const p = [];
+  if (b.erledigt) p.push('<span class="pill p-wait">erledigt seit Abendlauf</span>');
+  else if (b.art === "vorschlag") p.push(`<span class="pill p-new">${b.geltendeDatei ? "Änderung" : "Vorschlag"} seit ${dayShort(b.vorgeschlagenAm)}</span>`);
+  else if (b.art === "entfernen") p.push('<span class="pill p-bad">Entfernen vorgeschlagen</span>');
+  else p.push(`<span class="pill p-good">freigegeben${b.freigegeben ? " " + dayShort(b.freigegeben) : ""}</span>`);
+  if (b.hinweisErledigt) p.push('<span class="pill p-wait">Hinweis erledigt</span>');
+  p.push(statusPill(b.status));
+  if (!b.ohneDaten && !b.anweisung) p.push('<span class="pill p-wait">ohne Prompt</span>');
+  return p.join("");
+}
+const B_GROUPS = [["vorschlag", "Vorschläge"], ["entfernen", "Zum Entfernen"], ["freigegeben", "Freigegeben"], ["erledigt", "Erledigt seit dem Abendlauf"]];
+const groupOf = b => b.erledigt ? "erledigt" : b.art;
+function renderBausteine() {
+  const list = $("b-list"), det = $("b-detail");
+  const nd = noData("bausteine");
+  const items = bausteinItems();
+  const open = items.filter(b => !b.erledigt && (b.art === "vorschlag" || b.art === "entfernen")).length;
+  setCount("cnt-bausteine", open);
+  if (!items.length) { list.innerHTML = ""; det.innerHTML = nd || '<p class="empty">Keine Bausteine.</p>'; return; }
+  if (!items.some(b => b.id === state.selB)) state.selB = (items.find(b => groupOf(b) === "vorschlag") || items.find(b => groupOf(b) === "entfernen") || items[0]).id;
+  let html = nd ? `<div class="note">${nd}</div>` : "";
+  for (const [g, label] of B_GROUPS) {
+    const gi = items.filter(b => groupOf(b) === g); if (!gi.length) continue;
+    html += `<div class="group">${label}</div>`;
+    for (const b of gi) html += `<button class="item${b.erledigt ? " done" : ""}" type="button" data-b="${esc(b.id)}" aria-current="${b.id === state.selB}"><span class="nm">${esc(b.name)}</span><span class="pills">${bPills(b)}</span></button>`;
+  }
+  list.innerHTML = html;
+  renderBausteinDetail(items.find(b => b.id === state.selB));
+}
+function verdict(r) { return r === "bestanden" ? '<span class="pill p-good">bestanden</span>' : r === "durchgefallen" ? '<span class="pill p-bad">durchgefallen</span>' : '<span class="pill p-wait">noch offen</span>'; }
+function grpRow(label, g) { return `<tr><td>${label}</td><td class="n">${int(g && g.faelle)}</td><td class="n">${num1(g && g.mittelPunkte)}</td></tr>`; }
+function renderBausteinDetail(b) {
+  const det = $("b-detail");
+  if (!b) { det.innerHTML = '<p class="empty">Kein Baustein gewählt.</p>'; return; }
+  let actions = "";
+  if (!b.erledigt && b.art === "vorschlag") {
+    actions = actionButton(b.geltendeDatei ? "Änderung freigeben" : "Freigeben", "primary", Object.assign(actionApprove(b.datei, "bausteine/" + b.name + ".txt", true), {label: "Freigeben"}))
+      + actionButton("Ablehnen", "danger", actionReject(b.datei));
+  } else if (!b.erledigt && b.art === "entfernen") {
+    actions = actionButton("Entfernen", "danger", actionRemove(b.name, b.datei, b.hinweisDatei))
+      + actionButton("Behalten", "", Object.assign(actionReject(b.hinweisDatei), {label: "Behalten (Hinweis löschen)"}));
+  }
+  const diffId = "bdiff" + (++chartSeq);
+  const diffTitle = b.art === "vorschlag" ? (b.geltendeDatei ? `Änderung gegenüber <span class="fname">${esc(base(b.geltendeDatei))}</span>` : "Datei (neu)") : b.art === "entfernen" ? "Datei (würde entfernt)" : "Datei";
+  const q1 = b.frage1, q2 = b.frage2;
+  const qs = (q1 || q2) ? `<div class="qs">
+      ${q1 ? `<div class="q"><div class="t">Frage 1 · Auswahl ${verdict(q1.ergebnis)}</div><div class="tbl"><table><tr><th></th><th class="n">Fälle</th><th class="n">Ø Punkte</th></tr>${grpRow("Bedingung trifft zu", q1.test)}${grpRow("trifft nicht zu", q1.vergleich)}</table></div></div>` : ""}
+      ${q2 ? `<div class="q"><div class="t">Frage 2 · Prompt ${verdict(q2.ergebnis)}</div><div class="tbl"><table><tr><th></th><th class="n">Fälle</th><th class="n">Ø Punkte</th></tr>${grpRow("mit Prompt", q2.mit)}${grpRow("ohne Prompt", q2.ohne)}</table></div></div>` : ""}
+    </div>` : `<p class="note">${b.ohneDaten ? "Noch keine Prüfdaten: der nächste Abendlauf rechnet sie." : "Noch kein Prüfergebnis."}</p>`;
+  const tb = b.handelsbilanz || [];
+  const trade = tb.length ? `<div class="tbl"><table><tr><th>Seite</th><th class="n">Trades</th><th class="n">ausgeführt</th><th class="n">im Gewinn</th><th class="n">Gewinn USD</th></tr>${tb.map(t => `<tr><td>${sideName(t.seite)}</td><td class="n">${int(t.trades)}</td><td class="n">${int(t.ausgefuehrt)}</td><td class="n">${int(t.imGewinn)}</td><td class="n ${sgnCls(t.gewinnUsd)}">${usd(t.gewinnUsd)}</td></tr>`).join("")}</table></div><p class="note">Order der Strategie der Seite (freigegeben, sonst die beste der Suche), Einsatz ${int(state.data.bausteine && state.data.bausteine.value ? state.data.bausteine.value.einsatzUsd : null)} USD je Trade.</p>` : '<p class="note">Keine Fälle.</p>';
+  const ver = (b.verlauf || []);
+  const pts = ver.filter(e => e.frage1 && e.frage1.test && e.frage1.vergleich && e.frage1.test.mittelPunkte != null && e.frage1.vergleich.mittelPunkte != null);
+  const chart = pts.length ? lineChart({labels: pts.map(e => dayShort(e.tag)), tipLabels: pts.map(e => day(e.tag) + " · " + e.status), aria: "Verlauf Punkte-Vorsprung Frage 1", narrow: true,
+    fmt: g => (g > 0 ? "+" : g < 0 ? "−" : "") + nf0.format(Math.abs(g)), fmtTip: g => (g > 0 ? "+" : g < 0 ? "−" : "") + nf1.format(Math.abs(g)) + " Punkte",
+    series: [{name: "Vorsprung", values: pts.map(e => e.frage1.test.mittelPunkte - e.frage1.vergleich.mittelPunkte), color: "var(--s1)"}]}) : '<p class="note">Noch kein Verlauf.</p>';
+  const verTable = ver.length ? `<details><summary class="note">Verlauf als Tabelle</summary><div class="tbl"><table><tr><th>Tag</th><th>Status</th><th class="n">F1 trifft zu</th><th class="n">F1 Vergleich</th><th class="n">F2 mit</th><th class="n">F2 ohne</th><th>Hinweis</th></tr>${ver.slice().reverse().map(e => `<tr><td>${dayShort(e.tag)}</td><td>${esc(e.status)}</td><td class="n">${e.frage1 ? int(e.frage1.test && e.frage1.test.faelle) + " · " + num1(e.frage1.test && e.frage1.test.mittelPunkte) : "–"}</td><td class="n">${e.frage1 ? int(e.frage1.vergleich && e.frage1.vergleich.faelle) + " · " + num1(e.frage1.vergleich && e.frage1.vergleich.mittelPunkte) : "–"}</td><td class="n">${e.frage2 ? int(e.frage2.mit && e.frage2.mit.faelle) + " · " + num1(e.frage2.mit && e.frage2.mit.mittelPunkte) : "–"}</td><td class="n">${e.frage2 ? int(e.frage2.ohne && e.frage2.ohne.faelle) + " · " + num1(e.frage2.ohne && e.frage2.ohne.mittelPunkte) : "–"}</td><td class="mono">${esc(e.hinweis || "")}</td></tr>`).join("")}</table></div></details>` : "";
+  det.innerHTML = `<div class="dh"><div><h2>${esc(b.name)}</h2><div class="pills">${bPills(b)}</div>
+      <div class="who" style="margin-top:6px">${esc(b.datei)}${b.hinweisDatei && b.art === "entfernen" ? "<br>" + esc(b.hinweisDatei) : ""}</div></div>
+      <div class="actions">${actions}</div></div>
+    ${b.erledigt ? '<p class="note">Diese Datei existiert nicht mehr im Repo (seit dem Abendlauf freigegeben, abgelehnt oder entfernt). Die Zahlen sind vom letzten Abendlauf.</p>' : ""}
+    ${b.art === "entfernen" && b.hinweis ? `<section><h3>Hinweis</h3><div class="cond">${esc(b.hinweis)}</div></section>` : (b.art === "entfernen" && b.hinweisDatei ? `<section><h3>Hinweis</h3><div class="cond" id="${diffId}h">Lade …</div></section>` : "")}
+    ${b.bedingung ? `<section><h3>Bedingung</h3><div class="cond">${esc(b.bedingung)}</div></section>` : ""}
+    ${b.begruendung ? `<section><h3>Begründung</h3><p style="margin:0">${esc(b.begruendung)}</p></section>` : ""}
+    <section><h3>${diffTitle}</h3><div id="${diffId}">${b.erledigt ? '<p class="note">–</p>' : '<p class="note">Lade …</p>'}</div>
+      ${!b.ohneDaten && !b.anweisung ? '<p class="note">Baustein ohne Prompt: Er bestimmt nur, ob gehandelt wird.</p>' : ""}</section>
+    <section><h3>Baustein-Prüfung</h3>${qs}${b.naechstePruefung ? `<p class="note">${esc(b.naechstePruefung)}</p>` : ""}</section>
+    <section><h3>${b.handelsbilanzHypothetisch || b.art === "vorschlag" ? "Handelsbilanz, die er gehabt hätte" : "Handelsbilanz"}</h3>${trade}</section>
+    <section><h3>Verlauf: Punkte-Vorsprung je Prüftag (Frage 1)</h3>${chart}${verTable}</section>`;
+  if (!b.erledigt) {
+    if (b.art === "vorschlag") fillDiff(diffId, b.geltendeDatei ? cfg(b.geltendeDatei) : null, cfg(b.datei));
+    else if (b.art === "entfernen") fillDiff(diffId, cfg(b.datei), null);
+    else fillDiff(diffId, null, cfg(b.datei), "plain");
+    if (b.art === "entfernen" && !b.hinweis && b.hinweisDatei) readText(cfg(b.hinweisDatei)).then(r => { const h = document.getElementById(diffId + "h"); if (h) h.textContent = r ? r.text : "Hinweisdatei fehlt."; }).catch(() => {});
+  }
+}
+$("b-list").addEventListener("click", e => { const it = e.target.closest("[data-b]"); if (!it) return; state.selB = it.dataset.b; renderBausteine(); if (matchMedia("(max-width:760px)").matches) $("b-detail").scrollIntoView({behavior: "smooth"}); });
+
+/* ===== Ansicht: Prompt-Fassungen ===== */
+const nn = n => n == null ? "–" : String(n).padStart(2, "0");
+function renderPrompts() {
+  const list = $("p-list"), det = $("p-detail");
+  const nd = noData("fassungen");
+  const fams = promptFamilies();
+  const props = fams.flatMap(f => f.vorschlaege.map(v => Object.assign({}, v, {fam: f})));
+  setCount("cnt-prompts", props.filter(p => !p.erledigt).length);
+  if (!props.some(p => p.datei === state.selP)) state.selP = (props.find(p => !p.erledigt) || props[0] || {}).datei || null;
+  let html = nd ? `<div class="note">${nd}</div>` : "";
+  const openP = props.filter(p => !p.erledigt), doneP = props.filter(p => p.erledigt);
+  const item = p => `<button class="item${p.erledigt ? " done" : ""}" type="button" data-p="${esc(p.datei)}" aria-current="${p.datei === state.selP}"><span class="nm">${esc(p.fam.titel || p.fam.stamm)}</span><span class="pills"><span class="pill p-good">gilt: ${nn(curNo(p.fam))}</span><span class="pill ${p.erledigt ? "p-wait" : "p-new"}">${p.erledigt ? "erledigt" : "Vorschlag " + nn(p.fassung)}${p.grundlage != null ? " · Grundlage " + nn(p.grundlage) : ""}</span></span><span class="fn">${esc(p.datei)}</span></button>`;
+  if (openP.length) html += `<div class="group">Offene Vorschläge</div>` + openP.map(item).join("");
+  if (doneP.length) html += `<div class="group">Erledigt seit dem Abendlauf</div>` + doneP.map(item).join("");
+  if (!props.length) html += '<p class="empty">Keine offenen Vorschläge.</p>';
+  html += `<div class="group">Geltende Fassungen</div><div class="tbl" style="background:var(--panel);border:1px solid var(--line);border-radius:6px"><table>${fams.map(f => `<tr><td class="mono">${esc(f.stamm)}</td><td class="n">${nn(curNo(f))}</td></tr>`).join("")}</table></div>`;
+  list.innerHTML = html;
+  const p = props.find(x => x.datei === state.selP);
+  if (!p) { det.innerHTML = '<p class="empty">Kein Vorschlag offen.</p>'; return; }
+  const f = p.fam, curFile = f.geltendeDateiJetzt || f.geltendeDatei;
+  const actions = p.erledigt ? "" : actionButton(`Fassung ${nn(p.fassung)} freigeben`, "primary", actionApprove(p.datei, p.zielDatei, false)) + actionButton("Ablehnen", "danger", actionReject(p.datei));
+  const others = f.vorschlaege.filter(v => v.datei !== p.datei && !v.erledigt);
+  const diffId = "pdiff" + (++chartSeq);
+  const t = p.test;
+  const kz = (label, k, cls) => `<tr><td>${label}</td><td class="n">${int(t.faelle)}</td><td class="n ${cls || ""}">${num1(k && k.mittelPunkte)}</td><td class="n">${k && k.trefferSchlussProzent != null ? int(k.trefferSchlussProzent) + " %" : "–"}</td><td class="n">${k && k.trefferMaximumProzent != null ? int(k.trefferMaximumProzent) + " %" : "–"}</td></tr>`;
+  const better = t && t.vorschlag && t.geltend && t.vorschlag.mittelPunkte != null && t.geltend.mittelPunkte != null ? sgnCls(t.vorschlag.mittelPunkte - t.geltend.mittelPunkte) : "";
+  det.innerHTML = `<div class="dh"><div><h2>${esc(f.titel || f.stamm)}</h2>
+      <div class="pills"><span class="pill p-good">gilt: Fassung ${nn(curNo(f))}</span><span class="pill p-new">Vorschlag ${nn(p.fassung)}${p.grundlage != null ? " · Grundlage " + nn(p.grundlage) : ""}</span>${p.erledigt ? '<span class="pill p-wait">erledigt seit Abendlauf</span>' : ""}</div>
+      <div class="who" style="margin-top:6px">${esc(p.datei)}${p.herkunft ? " · " + esc(p.herkunft) : ""}${p.vorgeschlagenAm ? " · " + day(p.vorgeschlagenAm) : ""}</div></div>
+      <div class="actions">${actions}</div></div>
+    ${others.length ? `<p class="note">Weitere offene Vorschläge dieser Datei: ${others.map(o => esc(o.datei)).join(", ")}. Jeder wird einzeln freigegeben; es gilt die höchste Nummer ohne Präfix.</p>` : ""}
+    ${p.grundlage != null && curNo(f) != null && p.grundlage !== curNo(f) ? `<p class="banner err" style="margin:0">Der Vorschlag beruht auf Fassung ${nn(p.grundlage)}, es gilt aber Fassung ${nn(curNo(f))}. Der Diff zeigt die Änderung gegenüber der geltenden Fassung.</p>` : ""}
+    ${p.zusammenfassung ? `<section><h3>Zusammenfassung</h3><p style="margin:0">${esc(p.zusammenfassung)}</p></section>` : ""}
+    <section><h3>Änderung gegenüber <span class="fname">${curFile ? esc(curFile) : "–"}</span></h3><div id="${diffId}">${p.erledigt ? '<p class="note">–</p>' : '<p class="note">Lade …</p>'}</div></section>
+    <section><h3>Test auf ungesehenen Fällen</h3>${t ? `<div class="tbl"><table><tr><th>Fassung</th><th class="n">Fälle</th><th class="n">Ø Punkte</th><th class="n">Treffer Schluss</th><th class="n">Treffer Maximum</th></tr>${kz(`${nn(curNo(f))} (gilt)`, t.geltend)}${kz(`${nn(p.fassung)} (Vorschlag)`, t.vorschlag, better)}</table></div>${t.text ? `<p class="note">${esc(t.text)}</p>` : ""}` : `<p class="note">${p.ohneDaten ? "Noch keine Daten zu diesem Vorschlag (nach dem Abendlauf entstanden)." : "Kein Test (z. B. von Hand vorgeschlagen)."}</p>`}</section>`;
+  if (!p.erledigt) fillDiff(diffId, curFile ? cfg(curFile) : null, cfg(p.datei));
+}
+function curNo(f) { return f.geltendeFassungJetzt != null ? f.geltendeFassungJetzt : f.geltendeFassung; }
+$("p-list").addEventListener("click", e => { const it = e.target.closest("[data-p]"); if (!it) return; state.selP = it.dataset.p; renderPrompts(); if (matchMedia("(max-width:760px)").matches) $("p-detail").scrollIntoView({behavior: "smooth"}); });
+
+/* ===== Ansicht: Handels-Strategie ===== */
+const exitText = e => e === "schluss" ? "Schluss" : e ? e + " Uhr NY" : "–";
+function sideRows(cols) {
+  const parts = [["Eindeutigkeit mind.", s => s.minEindeutigkeitProzent != null ? int(s.minEindeutigkeitProzent) + " %" : "–"],
+    ["Erwartete Bewegung mind.", s => s.minErwarteteBewegungProzent != null ? int(s.minErwarteteBewegungProzent) + " %" : "–"],
+    ["Limit", s => s.limit ? esc(s.limit.text) : "–"], ["Stop-Loss", s => s.stopLoss ? esc(s.stopLoss.text) : "–"],
+    ["Take-Profit", s => s.takeProfit ? esc(s.takeProfit.text) : "ohne"], ["Ausstieg", s => exitText(s.ausstieg)],
+    ["Gerechnet aus Fällen bis", s => day(s.faelleBis)]];
+  return parts.map(([n, fn]) => `<tr><td>${n}</td>${cols.map(s => `<td>${s ? fn(s) : '<span class="note">nichts freigegeben</span>'}</td>`).join("")}</tr>`).join("");
+}
+function renderStrategie() {
+  const el = $("view-strategie"); const nd = noData("strategie");
+  const sp = strategyProposals();
+  setCount("cnt-strategie", sp.list.filter(p => !p.erledigt).length);
+  const v = state.data.strategie && state.data.strategie.value;
+  if (nd && !sp.list.length) { el.innerHTML = `<h2>Handels-Strategie</h2>${nd}`; return; }
+  const g = v && v.geltend;
+  let html = `<div class="dh"><div><h2>Handels-Strategie</h2><div class="pills"><span class="pill p-good">gilt: ${esc(sp.currentFile || "keine Fassung")}</span>${sp.list.filter(p => !p.erledigt).map(p => `<span class="pill p-new">Vorschlag ${nn(p.fassung)}${p.grundlage != null ? " · Grundlage " + nn(p.grundlage) : ""}</span>`).join("")}</div>
+    <div class="note" style="margin-top:6px">Einsatz ${int(v && v.einsatzUsd)} USD je Trade.${v ? " Stand " + dateTime(v.erstellt) + "." : ""}</div></div></div>`;
+  if (nd) html += nd;
+  if (g && g.datei !== sp.currentFile && sp.currentFile) html += `<p class="note">Seit dem Abendlauf gilt ${esc(sp.currentFile)}; die Zahlen unten sind vom Abendlauf (${esc(g.datei)}).</p>`;
+  const shown = sp.list.length ? sp.list : [null];
+  for (const p of shown) {
+    const card = [];
+    const pa = p && !p.erledigt ? actionButton(`Fassung ${nn(p.fassung)} freigeben`, "primary", actionApprove(p.datei, p.zielDatei, false)) + actionButton("Ablehnen", "danger", actionReject(p.datei)) : "";
+    card.push(`<div class="dh"><div><h2 style="font-size:16px">${p ? `Vorschlag ${nn(p.fassung)}${p.erledigt ? " (erledigt seit Abendlauf)" : ""}` : "Geltende Strategie"}</h2>${p ? `<div class="who">${esc(p.datei)}${p.vorgeschlagenAm ? " · " + day(p.vorgeschlagenAm) : ""}</div>` : ""}</div><div class="actions">${pa}</div></div>`);
+    if (p && p.begruendung) card.push(`<p class="note">${esc(p.begruendung)}</p>`);
+    for (const side of ["SHORT", "LONG"]) {
+      const cur = g && g.seiten ? g.seiten[side] : null, pro = p && p.seiten ? p.seiten[side] : undefined;
+      if (!cur && !pro) continue;
+      const cols = p && p.seiten ? [cur, pro] : [cur];
+      card.push(`<div class="tbl"><table><tr><th>${sideName(side)}</th><th>${g ? `Fassung ${nn(g.fassung)} (gilt)` : "gilt"}</th>${p && p.seiten ? `<th>Vorschlag ${nn(p.fassung)}</th>` : ""}</tr>${sideRows(cols)}</table></div>`);
+    }
+    if (p && !p.erledigt) {
+      const id = "sdiff" + (++chartSeq);
+      card.push(`<details data-diff="${id}" data-old="${esc(sp.currentFile || "")}" data-new="${esc(p.datei)}"><summary class="note">Datei-Diff gegenüber ${esc(sp.currentFile || "–")}</summary><div id="${id}"><p class="note">Lade …</p></div></details>`);
+    }
+    html += `<div class="card" style="display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:14px">${card.join("")}</div>`;
+  }
+  if (v) {
+    const wf = v.walkForward;
+    const res = v.ergebnisse || [];
+    const kand = {geltend: "gilt", vorschlag: "Vorschlag", beste: "beste der Suche"};
+    let rows = "", lastKey = null;
+    for (const r of res) {
+      const key = r.seite + "|" + (r.baustein || "");
+      if (key !== lastKey) { rows += `<tr class="grp"><td colspan="9">${sideName(r.seite)} · ${r.baustein ? "Baustein " + esc(r.baustein) : "alle Fälle"}</td></tr>`; lastKey = key; }
+      const m = r.methoden || {};
+      rows += `<tr><td>${esc(kand[r.kandidat] || r.kandidat)}</td><td>${m.limit ? esc(m.limit.text) : "–"}</td><td>${m.stopLoss ? esc(m.stopLoss.text) : "–"}</td><td>${m.takeProfit ? esc(m.takeProfit.text) : "ohne"}</td><td>${exitText(m.ausstieg)}</td>`
+        + (r.hinweis && !r.pruefung ? `<td colspan="3" class="note">${esc(r.hinweis)}</td>` : `<td class="n">${int(r.pruefung && r.pruefung.trades)} / ${int(r.pruefung && r.pruefung.ausgefuehrt)}</td><td class="n ${sgnCls(r.pruefung && r.pruefung.gewinnUsd)}">${usd(r.pruefung && r.pruefung.gewinnUsd)}</td><td class="n ${sgnCls(r.suche && r.suche.gewinnUsd)}">${usd(r.suche && r.suche.gewinnUsd)}</td>`)
+        + `<td>${r.stabilitaet ? esc(r.stabilitaet.text) : "–"}</td></tr>`;
+    }
+    html += `<section><h3>Methoden-Suche (Walk-Forward)</h3>
+      ${wf ? `<p class="note">Suche auf ${int(wf.suchFaelle)} Fällen bis ${day(wf.suchFaelleBis)}, geprüft auf ${int(wf.pruefFaelle)} ungesehenen Fällen ab ${day(wf.pruefFaelleAb)}.</p>` : ""}
+      ${res.length ? `<div class="tbl"><table><tr><th>Kandidat</th><th>Limit</th><th>Stop-Loss</th><th>Take-Profit</th><th>Ausstieg</th><th class="n">Prüfung Trades / ausgef.</th><th class="n">Prüfung USD</th><th class="n">Suche USD</th><th>Stabilität</th></tr>${rows}</table></div>` : '<p class="empty">Keine Ergebnisse.</p>'}</section>`;
+  }
+  el.innerHTML = html;
+  el.querySelectorAll("details[data-diff]").forEach(d => d.addEventListener("toggle", () => {
+    if (d.open && !d.dataset.loaded) { d.dataset.loaded = "1"; fillDiff(d.dataset.diff, d.dataset.old ? cfg(d.dataset.old) : null, cfg(d.dataset.new)); }
+  }));
+}
+
+/* ===== Ansicht: Status ===== */
+function renderStatus() {
+  const el = $("view-status"); const nd = noData("status");
+  if (nd) { el.innerHTML = `<h2>Status</h2>${nd}`; setCount("cnt-status", 0); return; }
+  const v = state.data.status.value, z = v.zahlen || {}, o = v.offeneVorschlaege || {};
+  const errs = v.fehler || [];
+  setCount("cnt-status", errs.length);
+  const q = (t, val, note, cls) => `<div class="q"><div class="t">${t}<span class="big ${cls || ""}">${val}</span></div><div class="note">${note}</div></div>`;
+  const steps = (v.schritte || []).map(s => `<tr><td>${esc(s.name)}</td><td>${s.ergebnis === "ok" ? '<span class="pill p-good">ok</span>' : s.ergebnis === "fehler" ? '<span class="pill p-bad">Fehler</span>' : `<span class="pill p-wait">${esc(s.ergebnis)}</span>`}</td><td>${esc(s.text || "")}</td></tr>`).join("");
+  const cases = (v.faelleHeute || []).map(c => `<tr><td><b>${esc(c.symbol)}</b>${c.zustand && c.zustand !== "gemessen" ? ` <span class="pill ${c.zustand === "Fehler" ? "p-bad" : "p-warn"}">${esc(c.zustand)}</span>` : ""}</td><td>${esc((c.bausteine || []).join(", ") || "–")}${(c.vorschlaege || []).length ? `<div class="note">Vorschläge: ${esc(c.vorschlaege.join(", "))}</div>` : ""}</td><td>${esc(c.entscheidung || "–")}</td><td class="n">${range(c.maximumGeschaetzt)}</td><td class="n">${pct(c.maximumEcht)}</td><td class="n">${range(c.schlussGeschaetzt)}</td><td class="n">${pct(c.schlussEcht)}</td><td class="n">${num1(c.punkte)}</td><td class="n ${sgnCls(c.ergebnisUsd)}">${usd(c.ergebnisUsd)}</td></tr>`).join("");
+  const opt = v.optimierer;
+  el.innerHTML = `<div class="dh"><div><h2>Abendlauf ${day(v.handelstag)}</h2><div class="note">Stand ${dateTime(v.erstellt)}</div></div></div>
+    ${errs.length ? `<section><h3>Fehler</h3><div class="banner err" style="display:flex;flex-direction:column;gap:4px">${errs.map(e => `<div><b>${esc(e.schritt)}</b> (${dateTime(e.zeit)}): ${esc(e.text)}</div>`).join("")}</div></section>` : '<p class="note"><span class="pill p-good">keine Fehler</span></p>'}
+    <div class="qs">
+      ${q("Fälle heute", int(z.faelleHeute), `gesamt ${int(z.faelleGesamt)}, gemessen ${int(z.faelleGemessen)}, ohne Analyse ${int(z.faelleFehler)}, Handelsstopp ${int(z.faelleHandelsstopp)}${z.faelleVorboerseUnpassend ? `, Vorbörse unpassend ${int(z.faelleVorboerseUnpassend)}` : ""}`)}
+      ${q("Echter Handel heute", usd(z.gewinnHeuteUsd) + " USD", `${int(z.tradesHeute)} Trades · gesamt ${usd(z.gewinnGesamtUsd)} USD`, sgnCls(z.gewinnHeuteUsd))}
+      ${q("Offene Vorschläge", int(o.gesamt), `Bausteine ${int(o.bausteine)}, Entfernen ${int(o.entfernen)}, Fassungen ${int(o.fassungen)}, Strategie ${int(o.strategie)}`)}
+    </div>
+    ${opt ? `<section><h3>Optimierer</h3><p style="margin:0">${esc(opt.lauf)}: ${esc(opt.ergebnis)}${opt.naechsterLauf ? `<span class="note"> · nächster Lauf: ${esc(opt.naechsterLauf)}</span>` : ""}</p></section>` : ""}
+    ${steps ? `<section><h3>Schritte des Abendlaufs</h3><div class="tbl"><table><tr><th>Schritt</th><th>Ergebnis</th><th>Text</th></tr>${steps}</table></div></section>` : ""}
+    <section><h3>Fälle vom ${day(v.handelstag)}</h3>${cases ? `<div class="tbl"><table><tr><th>Aktie</th><th>Bausteine</th><th>Entscheidung</th><th class="n">Max geschätzt</th><th class="n">Max echt</th><th class="n">Schluss geschätzt</th><th class="n">Schluss echt</th><th class="n">Punkte</th><th class="n">Trade USD</th></tr>${cases}</table></div>` : '<p class="empty">Keine Fälle.</p>'}
+    <p class="note">Gehandelt wird nur, wenn mindestens ein freigegebener Baustein zutrifft.</p></section>`;
+}
+
+/* ===== Ansicht: Prüfer-Bericht ===== */
+function reportHtml(text) {
+  return String(text || "").replace(/\r\n/g, "\n").split(/\n\s*\n/).map(block => {
+    const lines = block.split("\n");
+    if (lines.every(l => /^\s*[-*] /.test(l))) return `<ul>${lines.map(l => `<li>${esc(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
+    const firstList = lines.findIndex(l => /^\s*[-*] /.test(l));
+    if (firstList > 0 && lines.slice(firstList).every(l => /^\s*[-*] /.test(l)))
+      return `<p>${esc(lines.slice(0, firstList).join("\n"))}</p><ul>${lines.slice(firstList).map(l => `<li>${esc(l.replace(/^\s*[-*] /, ""))}</li>`).join("")}</ul>`;
+    return `<p>${esc(block)}</p>`;
+  }).join("");
+}
+function renderPruefer() {
+  const el = $("view-pruefer"); const nd = noData("pruefer");
+  if (nd) { el.innerHTML = `<h2>Prüfer-Bericht</h2>${nd}`; return; }
+  const v = state.data.pruefer.value, b = v.bericht;
+  const head = r => `${day(r.tag)}${r.lauf ? " · nach " + esc(r.lauf) : ""}`;
+  el.innerHTML = `<div><h2>Prüfer-Bericht</h2>${b ? `<div class="note">${head(b)}</div>` : ""}</div>
+    ${b ? `<div class="report">${reportHtml(b.text)}</div>` : '<p class="empty">Noch kein Bericht.</p>'}
+    ${(v.fruehere || []).length ? `<section><h3>Frühere Berichte</h3>${v.fruehere.map(r => `<details class="day"><summary><b>${head(r)}</b></summary><div class="report">${reportHtml(r.text)}</div></details>`).join("")}</section>` : ""}`;
+}
+
+/* ===== Rahmen ===== */
+function setCount(id, n) { const c = $(id); c.textContent = n; c.hidden = !n; }
+function renderAll() {
+  actionsById.clear();
+  const st = state.data.status && state.data.status.value;
+  const stamp = st ? st.erstellt : (FILES.map(f => state.data[f] && state.data[f].value && state.data[f].value.erstellt).find(Boolean));
+  $("who").textContent = `Repo ${REPO} · ${stamp ? "Stand Abendlauf " + dateTime(stamp) : "noch kein Abendlauf"}${DEMO ? " · Demo" : ""}`;
+  const parts = [["handel", renderHandel], ["bausteine", renderBausteine], ["prompts", renderPrompts], ["strategie", renderStrategie], ["status", renderStatus], ["pruefer", renderPruefer]];
+  for (const [name, fn] of parts) {
+    try { fn(); }
+    catch (e) { console.error(e); const host = $("view-" + name); host.innerHTML = `<p class="banner err">Anzeige fehlgeschlagen: ${esc(e.message)}</p>`; }
+  }
+  selectTab(state.tab);
+}
+function selectTab(tab) {
+  if (!["handel", "bausteine", "prompts", "strategie", "status", "pruefer"].includes(tab)) tab = "handel";
+  state.tab = tab;
+  document.querySelectorAll("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === tab));
+  ["handel", "bausteine", "prompts", "strategie", "status", "pruefer"].forEach(v => $("view-" + v).hidden = v !== tab);
+}
+$("tabs").addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (!t) return;
+  selectTab(t.dataset.tab);
+  try { history.replaceState(null, "", location.pathname + location.search + "#" + t.dataset.tab); } catch (err) { /* egal */ }
+});
+$("btn-reload").addEventListener("click", () => loadAll());
+$("btn-logout").addEventListener("click", () => {
+  if (DEMO) { toast("Demo: kein Token gespeichert."); return; }
+  if (!confirm("Token aus diesem Browser entfernen?")) return;
+  store.del(TOKEN_KEY); github.token = null; state.data = {}; showToken("Token entfernt.");
+});
+$("token-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = $("token-input").value.trim();
+  if (!t) { $("token-msg").hidden = false; $("token-msg").textContent = "Bitte einen Token eingeben."; return; }
+  store.set(TOKEN_KEY, t);
+  loadAll();
+});
+function applyTheme(t) { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
+$("btn-theme").addEventListener("click", () => {
+  const dark = document.documentElement.getAttribute("data-theme") ? document.documentElement.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = dark ? "light" : "dark"; applyTheme(next); store.set(THEME_KEY, next);
+});
+applyTheme(store.get(THEME_KEY));
+let lastWidth = window.innerWidth, resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {
+  if (Math.abs(window.innerWidth - lastWidth) < 80 || state.pending || document.querySelector(".confirm") || $("main").hidden) return;
+  lastWidth = window.innerWidth; renderAll(); }, 250); });
+if (DEMO) { $("banner-demo").hidden = false; $("btn-logout").hidden = true; }
+state.tab = (location.hash || "#handel").slice(1);
+loadAll().catch(e => { $("loading").hidden = true; showMain(); showError("Unerwarteter Fehler: " + e.message); });
+</script>
+</body>
+</html>

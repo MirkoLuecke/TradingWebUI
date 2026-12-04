@@ -1,0 +1,5 @@
+// Beispieldatei der Demo. Baustein (Name = Dateiname): Freigegeben, Bedingung, Anweisung, Begruendung.
+Freigegeben: 2026-11-30
+Bedingung: The dossier mentions prefunded warrants.
+Anweisung: Example instruction: count prefunded warrants as shares that already exist.
+Begruendung: Beispiel: Prefunded Warrants sind wirtschaftlich schon Aktien.

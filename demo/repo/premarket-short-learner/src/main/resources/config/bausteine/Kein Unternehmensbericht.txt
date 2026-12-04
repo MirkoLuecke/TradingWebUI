@@ -1,0 +1,5 @@
+// Beispieldatei der Demo. Baustein (Name = Dateiname): Freigegeben, Bedingung, Anweisung, Begruendung.
+Freigegeben: 2026-11-30
+Bedingung: The dossier reports that no official release was found for today's trigger.
+Anweisung: Example instruction: without an official release, add no fundamental value.
+Begruendung: Beispiel: Ohne Meldung fehlt der Grund fuer einen dauerhaften Anstieg.

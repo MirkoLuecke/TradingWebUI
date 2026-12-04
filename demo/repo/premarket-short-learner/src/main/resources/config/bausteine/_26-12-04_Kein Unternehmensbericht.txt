@@ -1,0 +1,5 @@
+// Beispieldatei der Demo. Baustein (Name = Dateiname): Freigegeben, Bedingung, Anweisung, Begruendung.
+Freigegeben: -
+Bedingung: The dossier reports that no official release was found for today's trigger.
+Anweisung: Example instruction: without an official release, add no fundamental value; weigh rumours only with a second independent source.
+Begruendung: Beispiel: Aenderungsvorschlag, die Anweisung bekommt einen Zusatz zu Geruechten.

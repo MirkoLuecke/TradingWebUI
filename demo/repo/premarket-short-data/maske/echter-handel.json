@@ -1,0 +1,513 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "einsatzUsd": 10000,
+  "seit": "2026-11-30",
+  "summe": {
+    "gesamt": {
+      "trades": 9,
+      "ausgefuehrt": 8,
+      "imGewinn": 4,
+      "gewinnUsd": 3270
+    },
+    "SHORT": {
+      "trades": 7,
+      "ausgefuehrt": 6,
+      "imGewinn": 4,
+      "gewinnUsd": 3740
+    },
+    "LONG": {
+      "trades": 2,
+      "ausgefuehrt": 2,
+      "imGewinn": 0,
+      "gewinnUsd": -470
+    }
+  },
+  "handelsstopp": [
+    {
+      "tag": "2026-12-04",
+      "symbol": "CBIO",
+      "seite": "SHORT",
+      "ausgefuehrt": true
+    }
+  ],
+  "kurve": [
+    {
+      "tag": "2026-11-30",
+      "gesamtUsd": 1250,
+      "shortUsd": 1250,
+      "longUsd": 0,
+      "rueckwirkendUsd": 1400
+    },
+    {
+      "tag": "2026-12-01",
+      "gesamtUsd": 880,
+      "shortUsd": 880,
+      "longUsd": 0,
+      "rueckwirkendUsd": 600
+    },
+    {
+      "tag": "2026-12-02",
+      "gesamtUsd": 3010,
+      "shortUsd": 3280,
+      "longUsd": -270,
+      "rueckwirkendUsd": 3100
+    },
+    {
+      "tag": "2026-12-03",
+      "gesamtUsd": 2810,
+      "shortUsd": 3280,
+      "longUsd": -470,
+      "rueckwirkendUsd": 3700
+    },
+    {
+      "tag": "2026-12-04",
+      "gesamtUsd": 3270,
+      "shortUsd": 3740,
+      "longUsd": -470,
+      "rueckwirkendUsd": 4480
+    }
+  ],
+  "tage": [
+    {
+      "tag": "2026-12-04",
+      "bausteine": [
+        "Kein Unternehmensbericht",
+        "Prefunded Warrants",
+        "Regulaere Warrants",
+        "Uebernahmeangebot"
+      ],
+      "strategieDatei": "handels-strategie-01.properties",
+      "strategie": {
+        "SHORT": "short.limit=fest:4, short.stopLoss=fest:12, short.takeProfit=fest:10, short.exit=schluss",
+        "LONG": "long.limit=fest:15, long.stopLoss=fest:5, long.takeProfit=fest:63, long.exit=schluss"
+      },
+      "bilanz": {
+        "trades": 2,
+        "ausgefuehrt": 2,
+        "imGewinn": 1,
+        "gewinnUsd": 460
+      },
+      "entscheidungen": [
+        {
+          "id": "2026-12-04_CBIO",
+          "symbol": "CBIO",
+          "zeit": "2026-12-04T12:58:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Prefunded Warrants"
+          ],
+          "order": {
+            "limitProzent": 10,
+            "takeProfitProzent": 20,
+            "stopLossProzent": 15,
+            "text": "Short, Limit +10 %, TP 20 %, SL 15 %"
+          },
+          "ergebnis": {
+            "ausstieg": "CLOSE",
+            "einstiegZeit": null,
+            "einstieg": null,
+            "ausstiegZeit": null,
+            "ausstiegKurs": null,
+            "gewinnUsd": 0
+          },
+          "handelsstopp": true
+        },
+        {
+          "id": "2026-12-04_SGRX",
+          "symbol": "SGRX",
+          "zeit": "2026-12-04T13:42:10Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht",
+            "Prefunded Warrants"
+          ],
+          "order": {
+            "limitProzent": 12,
+            "takeProfitProzent": 30,
+            "stopLossProzent": 20,
+            "text": "Short, Limit +12 %, TP 30 %, SL 20 %"
+          },
+          "ergebnis": {
+            "ausstieg": "TAKE_PROFIT",
+            "einstiegZeit": "2026-12-04T14:42:10Z",
+            "einstieg": 4.12,
+            "ausstiegZeit": "2026-12-04T19:42:10Z",
+            "ausstiegKurs": 2.88,
+            "gewinnUsd": 1420
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-04_LAES",
+          "symbol": "LAES",
+          "zeit": "2026-12-04T14:05:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": {
+            "limitProzent": 8,
+            "takeProfitProzent": 25,
+            "stopLossProzent": 18,
+            "text": "Short, Limit +8 %, TP 25 %, SL 18 %"
+          },
+          "ergebnis": {
+            "ausstieg": "STOP_LOSS",
+            "einstiegZeit": "2026-12-04T15:05:00Z",
+            "einstieg": 6.3,
+            "ausstiegZeit": "2026-12-04T19:05:00Z",
+            "ausstiegKurs": 7.43,
+            "gewinnUsd": -960
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-04_APUS",
+          "symbol": "APUS",
+          "zeit": "2026-12-04T14:22:00Z",
+          "seite": "LONG",
+          "gehandelt": false,
+          "grund": "kein freigegebener Baustein trifft zu",
+          "bausteine": [],
+          "order": null,
+          "ergebnis": null,
+          "handelsstopp": false
+        }
+      ]
+    },
+    {
+      "tag": "2026-12-03",
+      "bausteine": [
+        "Kein Unternehmensbericht",
+        "Prefunded Warrants",
+        "Regulaere Warrants",
+        "Uebernahmeangebot"
+      ],
+      "strategieDatei": "handels-strategie-01.properties",
+      "strategie": {
+        "SHORT": "short.limit=fest:4, short.stopLoss=fest:12, short.takeProfit=fest:10, short.exit=schluss",
+        "LONG": "long.limit=fest:15, long.stopLoss=fest:5, long.takeProfit=fest:63, long.exit=schluss"
+      },
+      "bilanz": {
+        "trades": 2,
+        "ausgefuehrt": 1,
+        "imGewinn": 0,
+        "gewinnUsd": -200
+      },
+      "entscheidungen": [
+        {
+          "id": "2026-12-03_YZAB",
+          "symbol": "YZAB",
+          "zeit": "2026-12-03T12:58:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Regulaere Warrants"
+          ],
+          "order": {
+            "limitProzent": 4,
+            "takeProfitProzent": 10,
+            "stopLossProzent": 12,
+            "text": "Short, Limit +4 %, TP 10 %, SL 12 %"
+          },
+          "ergebnis": {
+            "ausstieg": "NOT_FILLED",
+            "einstiegZeit": null,
+            "einstieg": null,
+            "ausstiegZeit": null,
+            "ausstiegKurs": null,
+            "gewinnUsd": 0
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-03_CDEF",
+          "symbol": "CDEF",
+          "zeit": "2026-12-03T13:41:00Z",
+          "seite": null,
+          "gehandelt": false,
+          "grund": "Schätzung neutral",
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": null,
+          "ergebnis": null,
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-03_GHIJ",
+          "symbol": "GHIJ",
+          "zeit": "2026-12-03T14:20:00Z",
+          "seite": "LONG",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": {
+            "limitProzent": 15,
+            "takeProfitProzent": 63,
+            "stopLossProzent": 5,
+            "text": "Long, Limit -15 %, TP 63 %, SL 5 %"
+          },
+          "ergebnis": {
+            "ausstieg": "CLOSE",
+            "einstiegZeit": "2026-12-03T15:20:00Z",
+            "einstieg": 0.92,
+            "ausstiegZeit": "2026-12-03T19:20:00Z",
+            "ausstiegKurs": 0.9,
+            "gewinnUsd": -200
+          },
+          "handelsstopp": false
+        }
+      ]
+    },
+    {
+      "tag": "2026-12-02",
+      "bausteine": [
+        "Kein Unternehmensbericht",
+        "Prefunded Warrants",
+        "Regulaere Warrants",
+        "Uebernahmeangebot"
+      ],
+      "strategieDatei": "handels-strategie-01.properties",
+      "strategie": {
+        "SHORT": "short.limit=fest:4, short.stopLoss=fest:12, short.takeProfit=fest:10, short.exit=schluss",
+        "LONG": "long.limit=fest:15, long.stopLoss=fest:5, long.takeProfit=fest:63, long.exit=schluss"
+      },
+      "bilanz": {
+        "trades": 2,
+        "ausgefuehrt": 2,
+        "imGewinn": 1,
+        "gewinnUsd": 2130
+      },
+      "entscheidungen": [
+        {
+          "id": "2026-12-02_QRST",
+          "symbol": "QRST",
+          "zeit": "2026-12-02T13:30:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": {
+            "limitProzent": 4,
+            "takeProfitProzent": 10,
+            "stopLossProzent": 12,
+            "text": "Short, Limit +4 %, TP 10 %, SL 12 %"
+          },
+          "ergebnis": {
+            "ausstieg": "TAKE_PROFIT",
+            "einstiegZeit": "2026-12-02T14:30:00Z",
+            "einstieg": 8.4,
+            "ausstiegZeit": "2026-12-02T19:30:00Z",
+            "ausstiegKurs": 7.56,
+            "gewinnUsd": 2400
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-02_UVWX",
+          "symbol": "UVWX",
+          "zeit": "2026-12-02T14:10:00Z",
+          "seite": "LONG",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Prefunded Warrants"
+          ],
+          "order": {
+            "limitProzent": 15,
+            "takeProfitProzent": 63,
+            "stopLossProzent": 5,
+            "text": "Long, Limit -15 %, TP 63 %, SL 5 %"
+          },
+          "ergebnis": {
+            "ausstieg": "STOP_LOSS",
+            "einstiegZeit": "2026-12-02T15:10:00Z",
+            "einstieg": 2,
+            "ausstiegZeit": "2026-12-02T19:10:00Z",
+            "ausstiegKurs": 1.9,
+            "gewinnUsd": -270
+          },
+          "handelsstopp": false
+        }
+      ]
+    },
+    {
+      "tag": "2026-12-01",
+      "bausteine": [
+        "Kein Unternehmensbericht",
+        "Prefunded Warrants",
+        "Regulaere Warrants",
+        "Uebernahmeangebot"
+      ],
+      "strategieDatei": "handels-strategie-01.properties",
+      "strategie": {
+        "SHORT": "short.limit=fest:4, short.stopLoss=fest:12, short.takeProfit=fest:10, short.exit=schluss",
+        "LONG": "long.limit=fest:15, long.stopLoss=fest:5, long.takeProfit=fest:63, long.exit=schluss"
+      },
+      "bilanz": {
+        "trades": 2,
+        "ausgefuehrt": 2,
+        "imGewinn": 1,
+        "gewinnUsd": -370
+      },
+      "entscheidungen": [
+        {
+          "id": "2026-12-01_IJKL",
+          "symbol": "IJKL",
+          "zeit": "2026-12-01T12:48:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Regulaere Warrants"
+          ],
+          "order": {
+            "limitProzent": 4,
+            "takeProfitProzent": 10,
+            "stopLossProzent": 12,
+            "text": "Short, Limit +4 %, TP 10 %, SL 12 %"
+          },
+          "ergebnis": {
+            "ausstieg": "STOP_LOSS",
+            "einstiegZeit": "2026-12-01T13:48:00Z",
+            "einstieg": 5.2,
+            "ausstiegZeit": "2026-12-01T19:48:00Z",
+            "ausstiegKurs": 5.82,
+            "gewinnUsd": -1200
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-12-01_MNOP",
+          "symbol": "MNOP",
+          "zeit": "2026-12-01T13:55:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht",
+            "Prefunded Warrants"
+          ],
+          "order": {
+            "limitProzent": 4,
+            "takeProfitProzent": 10,
+            "stopLossProzent": 12,
+            "text": "Short, Limit +4 %, TP 10 %, SL 12 %"
+          },
+          "ergebnis": {
+            "ausstieg": "CLOSE",
+            "einstiegZeit": "2026-12-01T14:55:00Z",
+            "einstieg": 1.75,
+            "ausstiegZeit": "2026-12-01T19:55:00Z",
+            "ausstiegKurs": 1.6,
+            "gewinnUsd": 830
+          },
+          "handelsstopp": false
+        }
+      ]
+    },
+    {
+      "tag": "2026-11-30",
+      "bausteine": [
+        "Kein Unternehmensbericht",
+        "Prefunded Warrants",
+        "Regulaere Warrants",
+        "Uebernahmeangebot"
+      ],
+      "strategieDatei": "handels-strategie-01.properties",
+      "strategie": {
+        "SHORT": "short.limit=fest:4, short.stopLoss=fest:12, short.takeProfit=fest:10, short.exit=schluss",
+        "LONG": "long.limit=fest:15, long.stopLoss=fest:5, long.takeProfit=fest:63, long.exit=schluss"
+      },
+      "bilanz": {
+        "trades": 1,
+        "ausgefuehrt": 1,
+        "imGewinn": 1,
+        "gewinnUsd": 1250
+      },
+      "entscheidungen": [
+        {
+          "id": "2026-11-30_ABCD",
+          "symbol": "ABCD",
+          "zeit": "2026-11-30T13:12:00Z",
+          "seite": "SHORT",
+          "gehandelt": true,
+          "grund": null,
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": {
+            "limitProzent": 4,
+            "takeProfitProzent": 10,
+            "stopLossProzent": 12,
+            "text": "Short, Limit +4 %, TP 10 %, SL 12 %"
+          },
+          "ergebnis": {
+            "ausstieg": "TAKE_PROFIT",
+            "einstiegZeit": "2026-11-30T14:12:00Z",
+            "einstieg": 3.1,
+            "ausstiegZeit": "2026-11-30T19:12:00Z",
+            "ausstiegKurs": 2.79,
+            "gewinnUsd": 1250
+          },
+          "handelsstopp": false
+        },
+        {
+          "id": "2026-11-30_EFGH",
+          "symbol": "EFGH",
+          "zeit": "2026-11-30T14:02:00Z",
+          "seite": "LONG",
+          "gehandelt": false,
+          "grund": "Eindeutigkeit 40 % unter 50 %",
+          "bausteine": [
+            "Kein Unternehmensbericht"
+          ],
+          "order": null,
+          "ergebnis": null,
+          "handelsstopp": false
+        }
+      ]
+    }
+  ],
+  "rueckwirkend": {
+    "faelle": 61,
+    "ersatzFaelle": 7,
+    "gesamt": {
+      "trades": 27,
+      "ausgefuehrt": 21,
+      "imGewinn": 14,
+      "gewinnUsd": 4480
+    },
+    "SHORT": {
+      "trades": 24,
+      "ausgefuehrt": 19,
+      "imGewinn": 13,
+      "gewinnUsd": 4760
+    },
+    "LONG": {
+      "trades": 3,
+      "ausgefuehrt": 2,
+      "imGewinn": 1,
+      "gewinnUsd": -280
+    },
+    "bausteine": [
+      "Kein Unternehmensbericht",
+      "Prefunded Warrants",
+      "Regulaere Warrants",
+      "Uebernahmeangebot"
+    ],
+    "strategieDatei": "handels-strategie-01.properties"
+  }
+}

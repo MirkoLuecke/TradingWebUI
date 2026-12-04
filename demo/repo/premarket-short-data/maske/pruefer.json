@@ -1,0 +1,17 @@
+{
+  "erstellt": "2026-12-04T22:41:07+01:00",
+  "bericht": {
+    "tag": "2026-12-04",
+    "zeit": "2026-12-04T22:30:12+01:00",
+    "lauf": "Baustein-gegen-Schwäche",
+    "text": "Beispielbericht: Der Lauf Baustein-gegen-Schwäche fand bei 6 von 31 Fällen zu enge Maximum-Bereiche nach einem Reverse Split. Der vorgeschlagene Baustein trifft genau diese Fälle; der Test auf den frisch geschätzten Fällen ist eindeutig positiv.\n\nAuffällig:\n- „Regulaere Warrants“ verliert seit zwei Prüfungen Punkte.\n- Die Bedingung wird von den Prüf-Modellen in 4 von 15 Fällen unterschiedlich beurteilt."
+  },
+  "fruehere": [
+    {
+      "tag": "2026-12-02",
+      "zeit": "2026-12-02T22:28:40+01:00",
+      "lauf": "Grundprompt-Kürzung",
+      "text": "Beispielbericht: Die Kürzung hält die Punkte. Keine Auffälligkeiten."
+    }
+  ]
+}
