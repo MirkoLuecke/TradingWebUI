@@ -56,6 +56,7 @@ nav button:focus-visible,.item:focus-visible,.btn:focus-visible,summary:focus-vi
 .group{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 2px 0}
 .item{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--fg);min-width:0}
 .item[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+tr.cur{cursor:pointer} tr.cur:hover td{background:var(--bg)} tr.cur[aria-current="true"] td{background:var(--accent-soft)} tr.cur[aria-current="true"] td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .item.done{opacity:.65}
 .item .nm{font-weight:600;overflow-wrap:anywhere}
 .item .fn{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
@@ -835,15 +836,19 @@ function renderPrompts() {
   const fams = promptFamilies();
   const props = fams.flatMap(f => f.vorschlaege.map(v => Object.assign({}, v, {fam: f})));
   setCount("cnt-prompts", props.filter(p => !p.erledigt).length);
-  if (!props.some(p => p.datei === state.selP)) state.selP = (props.find(p => !p.erledigt) || props[0] || {}).datei || null;
+  const selCur = state.selP && state.selP.startsWith("cur:") ? fams.find(f => "cur:" + f.stamm === state.selP) : null;
+  if (!selCur && !props.some(p => p.datei === state.selP))
+    state.selP = (props.find(p => !p.erledigt) || props[0] || {}).datei || (fams[0] ? "cur:" + fams[0].stamm : null);
   let html = nd ? `<div class="note">${nd}</div>` : "";
   const openP = props.filter(p => !p.erledigt), doneP = props.filter(p => p.erledigt);
   const item = p => `<button class="item${p.erledigt ? " done" : ""}" type="button" data-p="${esc(p.datei)}" aria-current="${p.datei === state.selP}"><span class="nm">${esc(p.fam.titel || p.fam.stamm)}</span><span class="pills"><span class="pill p-good">gilt: ${nn(curNo(p.fam))}</span><span class="pill ${p.erledigt ? "p-wait" : "p-new"}">${p.erledigt ? "erledigt" : "Vorschlag " + nn(p.fassung)}${p.grundlage != null ? " · Grundlage " + nn(p.grundlage) : ""}</span></span><span class="fn">${esc(p.datei)}</span></button>`;
   if (openP.length) html += `<div class="group">Offene Vorschläge</div>` + openP.map(item).join("");
   if (doneP.length) html += `<div class="group">Erledigt seit dem Abendlauf</div>` + doneP.map(item).join("");
   if (!props.length) html += '<p class="empty">Keine offenen Vorschläge.</p>';
-  html += `<div class="group">Geltende Fassungen</div><div class="tbl" style="background:var(--panel);border:1px solid var(--line);border-radius:6px"><table>${fams.map(f => `<tr><td class="mono">${esc(f.stamm)}</td><td class="n">${nn(curNo(f))}</td></tr>`).join("")}</table></div>`;
+  html += `<div class="group">Geltende Fassungen</div><div class="tbl" style="background:var(--panel);border:1px solid var(--line);border-radius:6px"><table>${fams.map(f => `<tr class="cur" data-p="cur:${esc(f.stamm)}" tabindex="0" aria-current="${"cur:" + f.stamm === state.selP}"><td class="mono">${esc(f.stamm)}</td><td class="n">${nn(curNo(f))}</td></tr>`).join("")}</table></div>`;
   list.innerHTML = html;
+  const cf = fams.find(f => "cur:" + f.stamm === state.selP);
+  if (cf) { renderCurrentPrompt(det, cf); return; }
   const p = props.find(x => x.datei === state.selP);
   if (!p) { det.innerHTML = '<p class="empty">Kein Vorschlag offen.</p>'; return; }
   const f = p.fam, curFile = f.geltendeDateiJetzt || f.geltendeDatei;
@@ -864,8 +869,20 @@ function renderPrompts() {
     <section><h3>Test auf ungesehenen Fällen</h3>${t ? `<div class="tbl"><table><tr><th>Fassung</th><th class="n">Fälle</th><th class="n">Ø Punkte</th><th class="n">Treffer Schluss</th><th class="n">Treffer Maximum</th></tr>${kz(`${nn(curNo(f))} (gilt)`, t.geltend)}${kz(`${nn(p.fassung)} (Vorschlag)`, t.vorschlag, better)}</table></div>${t.text ? `<p class="note">${esc(t.text)}</p>` : ""}` : `<p class="note">${p.ohneDaten ? "Keine Testdaten zu diesem Vorschlag (nicht in fassungen.json, z. B. von Hand angelegt)." : "Kein Test (z. B. von Hand vorgeschlagen)."}</p>`}</section>`;
   if (!p.erledigt) fillDiff(diffId, curFile ? cfg(curFile) : null, cfg(p.datei));
 }
+/** Zeigt den Text der geltenden Fassung einer Prompt-Datei, nur zum Lesen. */
+function renderCurrentPrompt(det, f) {
+  const curFile = f.geltendeDateiJetzt || f.geltendeDatei;
+  const open = f.vorschlaege.filter(v => !v.erledigt);
+  const diffId = "pdiff" + (++chartSeq);
+  det.innerHTML = `<div class="dh"><div><h2>${esc(f.titel || f.stamm)}</h2>
+      <div class="pills"><span class="pill p-good">gilt: Fassung ${nn(curNo(f))}</span>${open.length ? `<span class="pill p-new">${open.length} ${open.length === 1 ? "offener Vorschlag" : "offene Vorschläge"}</span>` : ""}</div>
+      <div class="who" style="margin-top:6px">${curFile ? esc(curFile) : "–"}</div></div></div>
+    <section><h3>Text der geltenden Fassung</h3><div id="${diffId}">${curFile ? '<p class="note">Lade …</p>' : '<p class="note">Keine geltende Datei gefunden.</p>'}</div></section>`;
+  if (curFile) fillDiff(diffId, null, cfg(curFile), "plain");
+}
 function curNo(f) { return f.geltendeFassungJetzt != null ? f.geltendeFassungJetzt : f.geltendeFassung; }
 $("p-list").addEventListener("click", e => { const it = e.target.closest("[data-p]"); if (!it) return; state.selP = it.dataset.p; renderPrompts(); if (matchMedia("(max-width:760px)").matches) $("p-detail").scrollIntoView({behavior: "smooth"}); });
+$("p-list").addEventListener("keydown", e => { const it = e.target.closest("tr[data-p]"); if (!it || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault(); it.click(); });
 
 /* ===== Ansicht: Handels-Strategie ===== */
 const exitText = e => e === "schluss" ? "Schluss" : e ? e + " Uhr NY" : "–";
