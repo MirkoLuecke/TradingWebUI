@@ -86,7 +86,10 @@ section h3 .fname{text-transform:none;letter-spacing:0;font-family:var(--mono)}
 section h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:600}
 .cond{font-family:var(--mono);font-size:13px;background:var(--bg);border-radius:4px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .diff{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
-.diff div,.diff summary{padding:2px 10px 2px calc(10px + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff div,.diff summary{padding:2px 10px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.diff div{padding-left:calc(10px + var(--h,2ch));text-indent:calc(-1 * var(--h,2ch))}
+.diff.nowrap{overflow-x:auto} .diff.nowrap div{white-space:pre;overflow-wrap:normal;width:max-content;min-width:100%;box-sizing:border-box}
+.wraptoggle{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0 0 4px;cursor:pointer}
 .diff .a{background:var(--add)} .diff .d{background:var(--del)} .diff .c{color:var(--muted)}
 .diff .a::before{content:"+ ";color:var(--good)} .diff .d::before{content:"− ";color:var(--bad)} .diff .c::before{content:"  "}
 .diff details summary{cursor:pointer;color:var(--accent);background:var(--bg);list-style:none}
@@ -603,7 +606,7 @@ function renderDiff(lines, ctx = 3, noteSame = true) {
   if (!lines.length) return '<p class="note">Leere Datei.</p>';
   const changed = lines.some(l => l[0] !== "c");
   let html = "", i = 0;
-  const line = l => `<div class="${l[0]}">${esc(l[1]) || " "}</div>`;
+  const line = l => `<div class="${l[0]}" style="--h:${2 + hangWidth(l[1])}ch">${esc(l[1]) || " "}</div>`;
   while (i < lines.length) {
     if (lines[i][0] !== "c" || !changed) { html += line(lines[i]); i++; continue; }
     let j = i; while (j < lines.length && lines[j][0] === "c") j++;
@@ -616,8 +619,23 @@ function renderDiff(lines, ctx = 3, noteSame = true) {
     } else html += run.map(line).join("");
     i = j;
   }
-  return `<div class="diff">${html}</div>${changed || !noteSame ? "" : '<p class="note">Kein Unterschied.</p>'}`;
+  const wrap = store.get(WRAP_KEY) !== "0";
+  return `<label class="wraptoggle"><input type="checkbox" data-wrap${wrap ? " checked" : ""}> Zeilen umbrechen</label>`
+    + `<div class="diff${wrap ? "" : " nowrap"}">${html}</div>${changed || !noteSame ? "" : '<p class="note">Kein Unterschied.</p>'}`;
 }
+const WRAP_KEY = "freigabe.diffUmbruch";
+/** Breite des Zeilenanfangs (Einrückung, Kommentarzeichen, Aufzählung), unter dem umbrochene Fortsetzungen beginnen; höchstens 40 Zeichen. */
+function hangWidth(text) {
+  const m = /^[ \t]*(?:\/\/|#+)?[ \t]*(?:\d+[a-z]?\.[ \t]+|[-*•][ \t]+)?/.exec(text || "");
+  return Math.min(40, m[0].replace(/\t/g, "    ").length);
+}
+document.addEventListener("change", e => {
+  if (!e.target.matches("input[data-wrap]")) return;
+  const on = e.target.checked;
+  store.set(WRAP_KEY, on ? "1" : "0");
+  document.querySelectorAll("input[data-wrap]").forEach(c => { c.checked = on; });
+  document.querySelectorAll(".diff").forEach(d => d.classList.toggle("nowrap", !on));
+});
 /** Lädt beide Dateien und setzt den Diff in das Element mit der Id. */
 async function fillDiff(elId, oldPath, newPath, mode) {
   const el = () => document.getElementById(elId);
